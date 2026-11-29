@@ -1,4 +1,4 @@
-# Haripriyan R — RTL Design & Design Verification
+# Haripriyan R
 
 Personal landing page, live at **https://haripriyanr.github.io**.
 

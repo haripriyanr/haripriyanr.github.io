@@ -13,10 +13,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-<title>Haripriyan R — RTL Design &amp; Design Verification</title>
+<title>Haripriyan R — Hardware, Software &amp; AI/ML</title>
 
 
-<meta name="description" content="Haripriyan R — ECE student targeting RTL design and design verification roles. Portfolio covering the full signal path: RTL, UVM, STA, DFT, CDC and SoC integration.">
+<meta name="description" content="Haripriyan R, ECE student at VIT Chennai working across chip design, FPGA acceleration, software and AI/ML. Ex-intern at FOSSEE, IIT Bombay.">
 
 
 <meta name="color-scheme" content="dark light">
@@ -25,10 +25,10 @@
 <meta property="og:type" content="profile">
 
 
-<meta property="og:title" content="Haripriyan R — RTL Design &amp; Design Verification">
+<meta property="og:title" content="Haripriyan R — Hardware, Software &amp; AI/ML">
 
 
-<meta property="og:description" content="ECE student building depth across RTL, UVM verification, STA, DFT and CDC — reasoning across the whole signal path from RTL to silicon.">
+<meta property="og:description" content="Analog IC design in Cadence Virtuoso, FPGA accelerators in Vitis HLS, and the software and ML models around them.">
 
 
 <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M5 20h4l3-9 4 14 3-8h8' fill='none' stroke='%2338e8c0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -149,6 +149,7 @@ html[data-theme="light"] .orb.b{background:radial-gradient(circle, rgba(91,140,2
 .scr.on .scr-item:nth-child(4){transition-delay:.22s}
 .scr.on .scr-item:nth-child(5){transition-delay:.28s}
 .scr.on .scr-item:nth-child(6){transition-delay:.34s}
+.scr.on .scr-item:nth-child(7){transition-delay:.40s}
 .scr-item .scr-num{font-family:var(--font-mono); font-size:.62rem; letter-spacing:.06em; color:inherit; opacity:.8; transition:inherit}
 .scr-item .scr-label{transition:inherit}
 .scr-item .scr-tick{width:14px; height:1px; background:currentColor; opacity:.55; transition:width .45s var(--ease), opacity .45s var(--ease), box-shadow .45s var(--ease); order:3; flex:none}
@@ -163,10 +164,10 @@ html[data-theme="light"] .orb.b{background:radial-gradient(circle, rgba(91,140,2
 @media (max-width:900px){.scr{display:none}}
 @media print{.scr{display:none}}
 
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%} /* smooth page scrolling is done in JS (pageGlide), so it works with OS animations off */
 
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+@media not all{html{scroll-behavior:auto} *{transition-duration:.01ms !important;animation-duration:.01ms !important}}
 
 
 body{
@@ -386,7 +387,7 @@ html[data-theme="light"] .nav-links a:not(.btn):not(.btn-ghost)::after{
   .nav-links a:not(.btn):not(.btn-ghost):hover{color:var(--tx);background:transparent}
   .nav-links a:not(.btn):not(.btn-ghost):hover::after{transform:scaleX(1)}
 }
-@media(prefers-reduced-motion:reduce){.nav-links a::after{transition:none}}
+@media not all{.nav-links a::after{transition:none}}
 
 
 /* ---------- buttons (global) ---------- */
@@ -453,7 +454,7 @@ html[data-theme="light"] .nav-links a.btn{color:#ffffff}
 }
 /* keep the inner sweep contained for its full duration after cursor leaves */
 .nav-links a.btn.sweeping::after{animation-play-state:running}
-@media (prefers-reduced-motion:reduce){
+@media not all{
   .nav-links a.btn::after{animation:none; opacity:.5}
   .nav-links a.btn:hover::after{opacity:.85}
 }
@@ -594,7 +595,7 @@ html[data-theme="light"] .icon-btn .sun{display:block}
 .lang-menu li[aria-selected="true"]{background:color-mix(in srgb,var(--ac) 15%,transparent); color:var(--tx); font-weight:650}
 .lang-menu li[aria-selected="true"]::after{content:"✓"; color:var(--ac); font-weight:700}
 @media (max-width:760px){.lang-btn .lang-cur{display:none}}
-@media (prefers-reduced-motion:reduce){.lang-menu, .lang-menu li{transition:none; opacity:1; transform:none}}
+@media not all{.lang-menu, .lang-menu li{transition:none; opacity:1; transform:none}}
 
 
 /* tamil typography */
@@ -614,7 +615,7 @@ html[lang="ta"] .stat span{letter-spacing:.04em}
 html[lang="ta"] .card-kick, html[lang="ta"] .qa-id{letter-spacing:.05em}
 
 
-@media (prefers-reduced-motion:reduce){.icon-btn .splash{display:none}.icon-btn.splashing svg{transform:none}}
+@media not all{.icon-btn .splash{display:none}.icon-btn.splashing svg{transform:none}}
 
 
 
@@ -722,7 +723,7 @@ html[lang="ta"] .card-kick, html[lang="ta"] .qa-id{letter-spacing:.05em}
 /* ---------- stats band ---------- */
 
 
-.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:clamp(2.4rem,5vw,3.8rem); background:var(--line); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; max-width:640px; margin-inline:auto}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:clamp(2.4rem,5vw,3.8rem); background:var(--line); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; max-width:640px; margin-inline:auto}
 
 
 .stat{background:var(--bg); padding:1.15rem 1.05rem; position:relative; z-index:1}
@@ -1056,12 +1057,14 @@ h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spac
   gap:clamp(.7rem,1.1vw,1.05rem);
   overflow-x:auto;overflow-y:hidden;
   overscroll-behavior-x:contain;
+  /* Lock one card to the centre per swipe/scroll. */
+  /* snapping is done in JS (cards are 3D-transformed, which skews native snap points) */
   scrollbar-width:none;-ms-overflow-style:none;
   /* Reserve the tallest folded+opened card so horizontal scrolling can't shove page content up/down. */
   height:var(--rail-height,auto);
   min-height:var(--rail-height,0px);
   contain:layout;
-  overscroll-behavior:contain;
+  overscroll-behavior-y:auto; /* let vertical wheel scroll the page */
   padding-block:.45rem 1.25rem;
   margin-block:-.45rem -1.25rem;
   perspective:1600px;
@@ -1079,6 +1082,7 @@ h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spac
   position:relative;
   flex:0 0 clamp(258px,26vw,372px);
   width:auto;max-width:none;min-width:0;
+
   transform-origin:50% 50%;
   transform:perspective(1500px) translateZ(var(--rail-z,0px)) rotateY(var(--rail-tilt,0deg)) scale(var(--rail-scale,1));
   opacity:var(--rail-fade,1);
@@ -1094,18 +1098,32 @@ h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spac
   box-shadow:0 26px 58px -40px var(--glow),0 1px 0 0 color-mix(in srgb,var(--ac) 18%,transparent) inset;
 }
 .acc-rail.is-dragging{cursor:grabbing}
+/* Water reset after the last card: the row ripples, sinks and fades, then card 1 surfaces (filter driven from JS). */
+.water-defs{position:absolute; width:0; height:0; overflow:hidden; pointer-events:none}
+.acc-rail.is-water{pointer-events:none; opacity:calc(1 - var(--water,0) * .96); transform:translateY(calc(var(--water,0) * 22px)) scaleY(calc(1 - var(--water,0) * .05)); transform-origin:50% 100%}
 .acc-rail.is-measuring > .acc-item,
 .acc-rail.is-measuring .acc-detail,
 .acc-rail.is-measuring .acc-detail p{transition:none!important}
 /* Fluid card accordion: collapsed cards stay compact; active card grows to its text. */
 .acc-shell[data-acc-kind="domains"] .acc-item{height:auto;min-height:0;overflow:hidden}
-.acc-shell[data-acc-kind="domains"] .acc-detail{
-  transition:grid-template-rows .52s cubic-bezier(.22,1,.36,1),opacity .38s ease;
-}
 .acc-shell[data-acc-kind="domains"] .acc-detail-inner{max-height:none;overflow:hidden}
-.acc-shell[data-acc-kind="domains"] .acc-detail p{
-  transition:opacity .36s ease,transform .52s cubic-bezier(.22,1,.36,1);
+/* Rail fold/unfold: height eases open, then the text fades and rises in; folding is quicker and starts at once. */
+.acc-shell .acc-rail .acc-detail{
+  transition:grid-template-rows .56s cubic-bezier(.22,1,.36,1),opacity .34s ease;
 }
+.acc-shell .acc-rail .acc-detail p{
+  transform:translateY(-10px);
+  transition:opacity .38s ease .12s,transform .56s cubic-bezier(.22,1,.36,1) .06s;
+}
+.acc-shell .acc-rail .acc-item.is-active .acc-detail p{transform:translateY(0)}
+.acc-shell .acc-rail .acc-item:not(.is-active) .acc-detail{
+  transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1),opacity .22s ease;
+}
+.acc-shell .acc-rail .acc-item:not(.is-active) .acc-detail p{
+  transition:opacity .16s ease,transform .3s ease;
+}
+.acc-rail > .acc-item .acc-title,.acc-rail > .acc-item .acc-num{transition:color .3s ease}
+.acc-rail > .acc-item:not(.is-active) .acc-title{color:var(--tx-2)}
 .acc-shell[data-acc-kind="domains"] .acc-trigger{min-height:0;align-content:start;padding:.9rem .1rem}
 .acc-shell[data-acc-kind="domains"] .acc-item.is-active .acc-trigger{min-height:0}
 .acc-shell[data-acc-kind="domains"] .acc-progress{margin-left:0;margin-right:0;width:100%}
@@ -1132,7 +1150,7 @@ h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spac
   .acc-shell[data-acc-kind="domains"] .acc-trigger,
   .acc-shell[data-acc-kind="domains"] .acc-item.is-active .acc-trigger{min-height:0;padding:.85rem 0}
 }
-@media(prefers-reduced-motion:reduce){.acc-progress i{transform:scaleX(1)}.acc-detail,.acc-chevron{transition:none}.acc-detail p{transition:none;transform:none;opacity:1}}
+@media not all{.acc-progress i{transform:scaleX(1)}.acc-detail,.acc-chevron{transition:none}.acc-detail p{transition:none;transform:none;opacity:1}}
 
 
 
@@ -1207,6 +1225,27 @@ h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spac
 /* toolchain */
 
 
+/* ---------- work: internship + projects ---------- */
+.job{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(1.1rem,2.4vw,1.6rem); margin-top:1.2rem}
+.job-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.2rem; align-items:flex-start}
+.job h3{font-size:clamp(1rem,1.4vw,1.15rem); font-weight:650; letter-spacing:-.01em}
+.job-when{display:block; font:500 .74rem var(--font-mono); color:var(--tx-3); margin-top:.3rem}
+.job ul{margin:1rem 0 0; padding-left:1.1rem; color:var(--tx-2); line-height:1.7; font-size:.93rem; display:grid; gap:.35rem}
+.work-sub{font-size:.79rem; text-transform:uppercase; letter-spacing:.09em; color:var(--tx-3); font-weight:620; margin:2.2rem 0 .8rem}
+.projects{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:var(--card-gap)}
+.proj{display:flex; flex-direction:column; gap:.7rem; background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); padding:1.05rem 1.1rem; transition:border-color .3s ease, transform .35s var(--ease)}
+.proj:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--line)); transform:translateY(-3px)}
+.proj-top{display:flex; justify-content:space-between; gap:.6rem; align-items:flex-start}
+.proj h4{font-size:.98rem; font-weight:650; line-height:1.35}
+.proj-status{flex:none; font:600 .64rem var(--font-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--ac-3); border:1px solid color-mix(in srgb,var(--ac-3) 45%,transparent); border-radius:var(--r-pill); padding:.15rem .5rem}
+.proj p{color:var(--tx-2); font-size:.88rem; line-height:1.65; flex:1}
+.proj-foot{display:flex; justify-content:space-between; gap:.8rem; align-items:center}
+.proj-tags{font:500 .7rem var(--font-mono); color:var(--tx-3); line-height:1.5}
+.proj-foot a{flex:none; font:600 .74rem var(--font-mono); color:var(--ac); text-decoration:none}
+.proj-foot a:hover{text-decoration:underline}
+.hero-points{list-style:none; margin:.9rem auto 0; padding:0; display:grid; gap:.4rem; justify-items:center; color:var(--tx-2); font-size:var(--body-size)}
+.hero-points li{display:flex; align-items:center; gap:.55rem}
+.hero-points li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--ac); box-shadow:0 0 10px var(--glow); flex:none}
 .tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem}
 
 
@@ -1452,7 +1491,7 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
 @media (max-width:640px){.pipe-track{gap:.35rem;padding:1rem}.pipe-link{min-width:12px}.pipe-node{padding:.36rem .66rem;font-size:.68rem}}
 
 
-@media (prefers-reduced-motion:reduce){.pipe-pulse{display:none}.pipe-dot{animation:none}.pipe-node{animation:none}}
+@media not all{.pipe-pulse{display:none}.pipe-dot{animation:none}.pipe-node{animation:none}}
 
 
 
@@ -1488,7 +1527,7 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
   .hero h1{font-size:clamp(2rem,8vw,3rem)}
 
 
-  .stats{grid-template-columns:repeat(2,1fr); max-width:560px}
+  .stats{grid-template-columns:repeat(3,1fr); max-width:560px}
 
 
   .nav-links a:not(.btn):not(.btn-ghost){font-size:clamp(.68rem,.72vw,.78rem);padding-left:clamp(.38rem,.55vw,.58rem);padding-right:clamp(.38rem,.55vw,.58rem)}
@@ -1695,6 +1734,7 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
     <nav class="nav-links" aria-label="Primary">
 
 
+      <a href="#work" data-smooth>Work</a>
       <a href="#focus" data-smooth>Focus</a>
 
 
@@ -1783,7 +1823,7 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
   <div class="wrap hero-in">
 
 
-    <span class="eyebrow">Open to RTL Design & DV roles — 2026</span>
+    <span class="eyebrow">Open to hardware, software &amp; AI/ML roles · 2026</span>
 
 
     <h1>
@@ -1792,13 +1832,17 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
       <span class="nm" data-cfg="name">Haripriyan R</span>
 
 
-      <span class="rl">ECE student building toward <b>RTL design</b> and <b>design verification</b> at silicon scale.</span>
+      <span class="rl">ECE student at VIT Chennai working across <b>hardware</b>, <b>software</b> and <b>AI/ML</b>.</span>
 
 
     </h1>
 
 
-    <p class="lede" data-cfg="tagline">I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.</p>
+    <p class="lede" data-cfg="tagline">I design analog circuits in Cadence Virtuoso, build accelerators on FPGAs, and write the software and ML models that run on them.</p>
+    <ul class="hero-points">
+      <li>Integrated the IHP SG13G2 open PDK into eSim at FOSSEE, IIT Bombay.</li>
+      <li>Ran a quantized CNN on a Zynq-7010 at 95.88% accuracy.</li>
+    </ul>
 
 
     <div class="hero-cta">
@@ -1843,16 +1887,13 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
     <div class="stats rv">
 
 
-      <div class="stat"><b data-count="10">0</b><span>Technical domains</span></div>
+      <div class="stat"><b data-count="12">0</b><span>Technical domains</span></div>
 
 
       <div class="stat"><b data-count="6">0</b><span>Flow stages, RTL → silicon</span></div>
 
 
-      <div class="stat"><b data-count="30">0</b><span>Tools in the stack</span></div>
-
-
-      <div class="stat"><b data-count="2">0</b><span>Focus areas: RTL + DV</span></div>
+      <div class="stat"><b data-count="10">0</b><span>Projects built</span></div>
 
 
     </div>
@@ -1868,6 +1909,84 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
 
 
 
+
+
+<section class="pad" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Work</span>
+      <h2 class="sec">What I have built so far</h2>
+      <p class="lede">One internship and ten projects, across chips, FPGAs, embedded boards, software and ML.</p>
+    </div>
+    <article class="job rv">
+      <div class="job-head">
+        <div><h3>Intern (Remote) · FOSSEE, IIT Bombay</h3><span class="job-when">Oct 2025 – Feb 2026</span></div>
+        <span class="proj-tags">IHP OpenPDK · KiCad · SPICE · Python · PyQt5 · eSim</span>
+      </div>
+      <ul>
+        <li>Integrated the IHP SG13G2 open PDK into eSim and validated device-level SPICE models for 25 devices.</li>
+        <li>Built a 25-device KiCad symbol library with standardised SPICE mappings, so circuits simulate the way the foundry models say they should.</li>
+        <li>Extended the Python/PyQt5 GUI with custom foundry parameters and automated netlist generation, and documented it.</li>
+      </ul>
+    </article>
+    <h3 class="work-sub rv">Hardware</h3>
+    <div class="projects rv">
+      <article class="proj">
+        <div class="proj-top"><h4>ZynqDigit-X: CNN hardware accelerator</h4></div>
+        <p>A quantized CNN for digit recognition with its acceleration blocks written in Vitis HLS. It runs bare-metal on the Zynq-7010 at 95.88% accuracy.</p>
+        <div class="proj-foot"><span class="proj-tags">Zynq-7010 · Vitis HLS · Vivado · HW-SW co-design</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>Power-efficient active rectifier</h4></div>
+        <p>A full-wave rectifier that replaces the diode bridge with PMOS switches in triode to cut conduction loss. Offset-controlled comparators compensate for propagation delay; verified with transient simulation.</p>
+        <div class="proj-foot"><span class="proj-tags">Cadence Virtuoso · 180nm GPDK · CMOS analog</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>GateE-V: task-aware object selection</h4></div>
+        <p>Picks the objects that matter for a task from the COCO-Tasks dataset using lightweight language-vision models, deployed on the CDAC VEGA processor.</p>
+        <div class="proj-foot"><span class="proj-tags">CDAC VEGA · Genesys 2 FPGA · vision models</span><a href="https://github.com/haripriyanr/GateE-V" data-ext>GitHub</a></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>HopperNet: jammer-resilient FHSS mesh</h4></div>
+        <p>A three-node store-and-forward relay that hops frequencies pseudo-randomly, detects jammers in real time and buffers data at the edge.</p>
+        <div class="proj-foot"><span class="proj-tags">FHSS · mesh · embedded</span><a href="https://github.com/haripriyanr/hoppernet" data-ext>GitHub</a></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>ATM controller on FPGA</h4><span class="proj-status">In progress</span></div>
+        <p>An FSM-based controller covering authentication, transactions and display logic, being taken onto Xilinx boards.</p>
+        <div class="proj-foot"><span class="proj-tags">Verilog · FSM · Vivado</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>IoT smart energy meter</h4></div>
+        <p>Measures electrical parameters in real time on an ESP32 and streams them to a remote dashboard.</p>
+        <div class="proj-foot"><span class="proj-tags">ESP32 · IoT · embedded C</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>FPGA CAPTCHA generator</h4></div>
+        <p>A hardware CAPTCHA generator in RTL, verified in simulation.</p>
+        <div class="proj-foot"><span class="proj-tags">Verilog · FPGA</span></div>
+      </article>
+    </div>
+    <h3 class="work-sub rv">Software &amp; AI/ML</h3>
+    <div class="projects rv">
+      <article class="proj">
+        <div class="proj-top"><h4>Emergence: triage assistant</h4></div>
+        <p>A Rust desktop app that pulls, filters and reasons over emergency medical records to raise critical risk alerts quickly.</p>
+        <div class="proj-foot"><span class="proj-tags">Rust · desktop</span><a href="https://github.com/haripriyanr/Emergence-Triage-Assistant" data-ext>GitHub</a></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>RecruitAI: resume screening</h4></div>
+        <p>Screens resumes against a job description with ScaleDown compression and Google Gemini, built as a privacy-first static site.</p>
+        <div class="proj-foot"><span class="proj-tags">Gemini · static web app</span><a href="https://github.com/haripriyanr/RecruitAI" data-ext>GitHub</a></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><h4>Network intrusion detection</h4></div>
+        <p>Detects intrusions in NSL-KDD traffic and compares Logistic Regression, KNN and Naive Bayes.</p>
+        <div class="proj-foot"><span class="proj-tags">Python · scikit-learn · NSL-KDD</span><a href="https://github.com/haripriyanr/cyberattack-detection" data-ext>GitHub</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 
 <section class="pad" id="focus">
@@ -2080,13 +2199,10 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
       <span class="eyebrow">Coverage</span>
 
 
-      <h2 class="sec">Ten domains, not one</h2>
+      <h2 class="sec">Twelve domains, not one</h2>
 
 
-      <p class="lede">A hardware role touches more than the job description. This is the full map
-
-
-      of what I work across — the breadth I keep ready behind the two things I do best.</p>
+      <p class="lede">A hardware role touches more than the job description. This is the full map of what I work across, from silicon and boards to the software and AI/ML that run on them, kept ready behind the two things I do best.</p>
 
 
     </div>
@@ -2333,7 +2449,7 @@ html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hove
     </span>
 
 
-    <span class="mono">RTL to silicon · 10 domains · evidence first</span>
+    <span class="mono">RTL to silicon · 12 domains · evidence first</span>
 
 
   </div>
@@ -2374,7 +2490,7 @@ const CONFIG = {
   name: "Haripriyan R",
 
 
-  tagline: "I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.",
+  tagline: "I design analog circuits in Cadence Virtuoso, build accelerators on FPGAs, and write the software and ML models that run on them.",
 
 
   email: "haripriyanr@outlook.com",
@@ -2386,7 +2502,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/haripriyanr",
 
 
-  location: "Open to onsite or hybrid — India / Chennai · though I can work in Bengaluru if needed · available for 2026 internships",
+  location: "Open to onsite or hybrid · Chennai, India · available for 2026 internships",
 
 
   resumeUrl: ""
@@ -2408,7 +2524,9 @@ const DOMAINS = [
   { n: "Domain 07", t: "C++, RTOS, Embedded Linux + Yocto", r: "RTOS · Linux · Yocto" },
   { n: "Domain 08", t: "DSP, Communications, SDR", r: "DSP · SDR" },
   { n: "Domain 09", t: "RF, Antenna, Ansys HFSS", r: "RF · antenna · HFSS" },
-  { n: "Domain 10", t: "Protocols + Clock Domain Crossing", r: "Protocols · CDC" }
+  { n: "Domain 10", t: "Protocols + Clock Domain Crossing", r: "Protocols · CDC" },
+  { n: "Domain 11", t: "Software: Python, C/C++, Rust, Web", r: "Apps · tools · full-stack" },
+  { n: "Domain 12", t: "AI/ML + Edge AI", r: "ML · quantization · edge" }
 ];
 
 
@@ -2484,7 +2602,7 @@ const DOMAINS = [
   });
 
 
-  document.title = CONFIG.name + " — RTL Design & Design Verification";
+  document.title = CONFIG.name + " — Hardware, Software & AI/ML";
 
 
 })();
@@ -2503,7 +2621,9 @@ const DOMAIN_DETAILS = [
   "Modern C++, RTOS synchronization and embedded Linux drivers, with build and test workflows kept reproducible.",
   "Sampling, modulation and digital filters, with practical SDR experiments using GNU Radio and RTL-SDR.",
   "Transmission lines, S-parameters, antenna fundamentals and matching networks, explored with RF simulation tools.",
-  "Reliable interfaces across clock domains: synchronizers, handshakes, FIFO pointers and protocol-level verification."
+  "Reliable interfaces across clock domains: synchronizers, handshakes, FIFO pointers and protocol-level verification.",
+  "Software that ships, not just scripts: a Rust desktop triage assistant, the PyQt5 GUI for eSim at FOSSEE, and web apps such as an AI resume screener built as a static site.",
+  "Models from training to hardware: a quantized CNN accelerator on Zynq-7010, task-aware vision on the CDAC VEGA processor, and intrusion detection on NSL-KDD with Logistic Regression, KNN and Naive Bayes."
 ];
 
 const FLOW_STAGES = [
@@ -2531,142 +2651,295 @@ const DV_FEATURES = [
   { t:"Formal + scoreboard thinking", r:"", d:"Proof on a FIFO and an arbiter, plus TLM reference models and end-to-end checking." }
 ];
 
+/* Eased page scroll that runs even when the OS has animations turned off (native smooth scroll would jump). */
+(function(){
+  let frame = 0;
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+  ["wheel", "touchstart", "keydown"].forEach(t => addEventListener(t, stop, { passive: true }));
+  window.pageGlide = y => {
+    stop();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const to = Math.max(0, Math.min(max, y)), from = scrollY, dist = to - from;
+    if (Math.abs(dist) < 1) return;
+    const ms = Math.min(1100, 450 + Math.abs(dist) * 0.25), t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / ms);
+      const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // ease-in-out cubic
+      window.scrollTo({ top: from + dist * e, behavior: "instant" });
+      frame = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    frame = requestAnimationFrame(step);
+  };
+})();
+
 (function buildAccordions(){
 
-  /* Horizontal rail: tilt cards by distance from centre so the ends recede into the page. */
-  const railCards = list => [...list.querySelectorAll(":scope > .acc-item")];
-  const railTarget = (list, item) => Math.max(0, Math.min(list.scrollWidth - list.clientWidth, item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2));
-  const railPaint = list => {
-    if (!list || !list.classList.contains("acc-rail")) return;
+  const DURATION = 6400;         // ms each card stays open during autoplay
+  const WATER_OUT = 1500;         // ms for the row to dissolve after the last card
+  const WATER_IN = 1100;          // ms for the row to surface again at card 1
+
+  /* ---------- shared markup ---------- */
+  const render = (items, kind) => `<div class="acc-shell no-chevron" data-acc-kind="${kind}">
+    <div class="acc-list${kind === "domains" || kind === "flow" ? " acc-rail" : ""}" role="list">${items.map((item, i) => `<article class="acc-item${i === 0 ? " is-active" : ""}" data-index="${i}" role="listitem">
+      <button class="acc-trigger" id="${kind}-trigger-${i}" type="button" aria-expanded="${i === 0}" aria-controls="${kind}-detail-${i}">
+        <span class="acc-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="acc-copy"><span class="acc-title">${item.t}</span><span class="acc-summary">${item.r}</span></span>
+      </button>
+      <div class="acc-progress" aria-hidden="true"><i></i></div>
+      <div class="acc-detail" id="${kind}-detail-${i}" role="region" aria-labelledby="${kind}-trigger-${i}" aria-hidden="${i !== 0}"><div class="acc-detail-inner"><p>${item.d}</p></div></div>
+    </article>`).join("")}</div></div>`;
+
+  document.getElementById("domlist").innerHTML = render(DOMAINS.map((d, i) => ({ ...d, d: DOMAIN_DETAILS[i] })), "domains");
+  document.getElementById("flowAccordion").innerHTML = render(FLOW_STAGES, "flow");
+  document.getElementById("rtlAccordion").innerHTML = render(RTL_FEATURES, "rtl");
+  document.getElementById("dvAccordion").innerHTML = render(DV_FEATURES, "dv");
+
+  /* Open card i, close the rest, keep ARIA in step. */
+  const setOpen = (items, i) => items.forEach((card, n) => {
+    const on = n === i;
+    card.classList.toggle("is-active", on);
+    card.querySelector(".acc-trigger").setAttribute("aria-expanded", String(on));
+    const detail = card.querySelector(".acc-detail");
+    detail.setAttribute("aria-hidden", String(!on));
+    detail.inert = !on;
+  });
+  /* Restart the progress bar on the open card. */
+  const restartBar = card => {
+    const bar = card && card.querySelector(".acc-progress i");
+    if (!bar) return;
+    bar.style.animation = "none";
+    void bar.offsetWidth;
+    bar.style.animation = "";
+  };
+  /* Run autoplay only while the shell is on screen. */
+  const watchView = (shell, onChange) => {
+    new IntersectionObserver(([e]) => onChange(e.isIntersecting && e.intersectionRatio >= .18 && !document.hidden),
+      { threshold: [0, .18, .35, .6, 1] }).observe(shell);
+    document.addEventListener("visibilitychange", () => {
+      const r = shell.getBoundingClientRect();
+      onChange(!document.hidden && r.bottom > 0 && r.top < innerHeight);
+    });
+  };
+
+  /* ---------- vertical accordions (Focus section): simple autoplay that wraps ---------- */
+  document.querySelectorAll(".acc-shell:not(:has(.acc-rail))").forEach(shell => {
+    shell.style.setProperty("--acc-duration", DURATION + "ms");
+    const items = [...shell.querySelectorAll(".acc-item")];
+    let active = 0, timer = 0, inView = false;
+    const schedule = () => {
+      clearTimeout(timer);
+      restartBar(items[active]);
+      if (inView) timer = setTimeout(() => open((active + 1) % items.length), DURATION);
+    };
+    const open = i => { active = i; setOpen(items, i); schedule(); };
+    shell.addEventListener("click", e => {
+      const card = e.target.closest(".acc-trigger") && e.target.closest(".acc-item");
+      if (card) open(items.indexOf(card));
+    });
+    watchView(shell, v => {
+      if (v === inView) return;
+      inView = v;
+      shell.classList.toggle("is-running", v);
+      if (v) schedule(); else clearTimeout(timer);
+    });
+    setOpen(items, 0);
+  });
+
+  /* ---------- horizontal tracks (Domains, Flow) ---------- */
+  const railTarget = (list, card) =>
+    Math.max(0, Math.min(list.scrollWidth - list.clientWidth, card.offsetLeft - (list.clientWidth - card.offsetWidth) / 2));
+  const railNearest = (list, items) => {
+    const mid = list.scrollLeft + list.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    items.forEach((card, i) => {
+      const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  };
+  /* Tilt cards by distance from centre so the ends recede into the page. */
+  const railPaint = (list, items) => {
     const half = list.clientWidth / 2;
     if (!half) return;
     const centre = list.scrollLeft + half;
-    const cards = railCards(list);
-    let near = 0, nearD = Infinity;
-    const gaps = cards.map((card, i) => {
-      const d = card.offsetLeft + card.offsetWidth / 2 - centre;
-      if (Math.abs(d) < nearD) { nearD = Math.abs(d); near = i; }
-      return d;
-    });
-    cards.forEach((card, i) => {
-      const d = Math.max(-1, Math.min(1, gaps[i] / half));
-      const ad = Math.abs(d);
-      const step = Math.abs(i - near);
+    const near = railNearest(list, items);
+    items.forEach((card, i) => {
+      const d = Math.max(-1, Math.min(1, (card.offsetLeft + card.offsetWidth / 2 - centre) / half));
+      const ad = Math.abs(d), step = Math.abs(i - near);
       card.style.setProperty("--rail-tilt", (d * 17).toFixed(2) + "deg");
       card.style.setProperty("--rail-scale", (1 - ad * 0.09).toFixed(3));
       card.style.setProperty("--rail-z", (-ad * 110).toFixed(1) + "px");
       card.style.setProperty("--rail-fade", step === 0 ? "1" : step === 1 ? ".6" : ".26");
     });
   };
-  /* Lock the rail's vertical height to the tallest possible card: horizontal scrolling must not push page content down. */
-  const railReserve = list => {
-    if (!list || !list.classList.contains("acc-rail")) return;
-    const real = railCards(list).filter(card => card.dataset.clone !== "1");
-    if (!real.length) return;
-    const active = real.map(card => card.classList.contains("is-active"));
-    let maxCard = 0;
+  /* Reserve the tallest open card's height so opening/closing never pushes the page up or down. */
+  const railReserve = (list, items) => {
+    const was = items.map(c => c.classList.contains("is-active"));
+    let max = 0;
     list.classList.add("is-measuring");
-    try {
-      for (const card of real) card.classList.remove("is-active");
-      void list.offsetHeight;
-      for (const card of real) maxCard = Math.max(maxCard, card.offsetHeight, card.scrollHeight);
-      for (const card of real) {
-        card.classList.add("is-active");
-        void card.offsetHeight;
-        maxCard = Math.max(maxCard, card.offsetHeight, card.scrollHeight);
-        card.classList.remove("is-active");
-      }
-    } finally {
-      real.forEach((card, i) => card.classList.toggle("is-active", active[i]));
-      list.classList.remove("is-measuring");
+    items.forEach(c => c.classList.remove("is-active"));
+    for (const c of items) {
+      c.classList.add("is-active");
+      max = Math.max(max, c.offsetHeight, c.scrollHeight);
+      c.classList.remove("is-active");
     }
-    const style = getComputedStyle(list);
-    const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
-    const border = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
-    const height = Math.ceil(maxCard + pad + border);
-    list.style.setProperty("--rail-height", height + "px");
-    railPaint(list);
+    items.forEach((c, i) => c.classList.toggle("is-active", was[i]));
+    void list.offsetHeight;
+    list.classList.remove("is-measuring");
+    const cs = getComputedStyle(list);
+    list.style.setProperty("--rail-height", Math.ceil(max + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + "px");
   };
-  const railCentre = (shell, item, smooth = true) => {
-    const list = shell && shell.querySelector(".acc-rail");
-    if (!list || !item) return;
-    const target = railTarget(list, item);
-    if (Math.abs(list.scrollLeft - target) > 2) {
-      list.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" });
-    }
-    railPaint(list);
+  /* One SVG water filter per track: turbulence + displacement, driven from JS. */
+  const makeWater = (shell, kind) => {
+    const id = "water-" + kind;
+    shell.insertAdjacentHTML("afterbegin", `<svg class="water-defs" aria-hidden="true" width="0" height="0"><filter id="${id}" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    const turb = shell.querySelector(`#${id} feTurbulence`);
+    const disp = shell.querySelector(`#${id} feDisplacementMap`);
+    return { id, set(w, t) {
+      /* w: 0 = clear, 1 = fully dissolved. t drifts the ripples so the water keeps moving. */
+      disp.setAttribute("scale", (w * 120).toFixed(1));
+      turb.setAttribute("baseFrequency", `${(0.010 + w * 0.012 + Math.sin(t / 260) * 0.002).toFixed(4)} ${(0.05 + w * 0.05).toFixed(4)}`);
+    } };
   };
-  /* Duplicate the set on both sides: left of 01 is 10, right of 10 is 01. */
-  const cloneRail = list => {
-    if (!list || list.dataset.looped === "1") return;
-    const cards = railCards(list);
-    if (cards.length < 2) return;
-    list.dataset.looped = "1";
-    const copySet = () => cards.map(card => {
-      const copy = card.cloneNode(true);
-      copy.dataset.clone = "1";
-      copy.classList.remove("is-active");
-      copy.setAttribute("aria-hidden", "true");
-      copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
-      copy.querySelectorAll("[aria-controls],[aria-labelledby]").forEach(node => {
-        node.removeAttribute("aria-controls");
-        node.removeAttribute("aria-labelledby");
-      });
-      copy.querySelectorAll(".acc-trigger").forEach(btn => btn.setAttribute("tabindex", "-1"));
-      copy.querySelectorAll(".acc-detail").forEach(detail => { detail.inert = true; });
-      return copy;
-    });
-    const head = copySet();
-    const tail = copySet();
-    head.forEach(node => list.insertBefore(node, cards[0]));
-    tail.forEach(node => list.appendChild(node));
-  };
-  const bindRail = (list, onPick) => {
-    if (!list || list.dataset.railBound === "1") return;
-    list.dataset.railBound = "1";
-    let frame = 0, idle = 0;
-    /* Scrolling folds/unfolds whatever card is nearest the centre, then re-centres it. */
-    const settle = () => {
-      if (list.classList.contains("is-dragging")) return;
-      const cards = railCards(list);
-      if (!cards.length) return;
-      const mid = list.scrollLeft + list.clientWidth / 2;
-      let best = null, bestD = Infinity;
-      for (const card of cards) {
-        const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
-        if (d < bestD) { bestD = d; best = card; }
-      }
-      if (!best) return;
-      if (best.dataset.clone === "1") {
-        const real = cards.find(card => card.dataset.clone !== "1" && card.dataset.index === best.dataset.index);
-        if (real) {
-          list.scrollLeft = railTarget(list, real);
-          best = real;
-        }
-      }
-      if (onPick) onPick(best);
-      else railCentre(list.closest(".acc-shell"), best);
+  const easeInOut = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+  document.querySelectorAll(".acc-shell:has(.acc-rail)").forEach(shell => {
+    shell.style.setProperty("--acc-duration", DURATION + "ms");
+    const kind = shell.dataset.accKind;
+    const list = shell.querySelector(".acc-rail");
+    const items = [...list.querySelectorAll(":scope > .acc-item")];
+    const water = makeWater(shell, kind);
+    let active = 0, timer = 0, inView = false;
+    let glideTo = null;          // scrollLeft we are gliding to (programmatic), else null
+    let userBusy = false;        // user is scrolling/dragging: no autoplay, no glides
+    let busyTimer = 0, frame = 0;
+    let resetting = false;       // water reset in progress
+
+    const running = on => shell.classList.toggle("is-running", on);
+    const stopTimer = () => { clearTimeout(timer); timer = 0; };
+    const schedule = () => {
+      stopTimer();
+      if (!inView || userBusy || resetting) { running(false); return; }
+      running(true);
+      restartBar(items[active]);
+      timer = setTimeout(next, DURATION);
     };
-    list._railSettle = settle;
+    /* Our own eased glide: native smooth scrolling turns into a jump when the OS has animations off. */
+    let glideFrame = 0;
+    const cancelGlide = () => { cancelAnimationFrame(glideFrame); glideFrame = 0; glideTo = null; };
+    const glide = (i, smooth = true) => {
+      cancelGlide();
+      const target = railTarget(list, items[i]);
+      const from = list.scrollLeft, dist = target - from;
+      if (Math.abs(dist) <= 1) return;
+      if (!smooth) { list.scrollLeft = target; return; }
+      const ms = Math.min(820, 420 + Math.abs(dist) * 0.35);
+      const t0 = performance.now();
+      glideTo = target;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / ms);
+        list.scrollLeft = from + dist * (1 - Math.pow(1 - p, 3));   // ease-out cubic
+        if (p < 1) glideFrame = requestAnimationFrame(step);
+        else { glideFrame = 0; glideTo = null; }
+      };
+      glideFrame = requestAnimationFrame(step);
+    };
+    const open = (i, { centre = true, smooth = true, restart = true } = {}) => {
+      if (i !== active || !items[i].classList.contains("is-active")) { active = i; setOpen(items, i); }
+      if (centre) glide(i, smooth);
+      if (restart) schedule();
+      railPaint(list, items);
+    };
+
+    /* Autoplay: first card to last, then the row sinks into water and card 1 surfaces. */
+    const next = () => {
+      if (userBusy || resetting) return;
+      if (active < items.length - 1) open(active + 1);
+      else waterReset();
+    };
+    const animateWater = (from, to, ms) => new Promise(done => {
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / ms);
+        const w = from + (to - from) * easeInOut(p);
+        water.set(w, now);
+        list.style.setProperty("--water", w.toFixed(3));
+        if (p < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    const waterReset = async () => {
+      resetting = true;
+      stopTimer();
+      running(false);
+      list.style.filter = `url(#${water.id}) blur(calc(var(--water, 0) * 5px))`;
+      list.classList.add("is-water");
+      await animateWater(0, 1, WATER_OUT);
+      open(0, { centre: false, restart: false });
+      list.scrollTo({ left: railTarget(list, items[0]), behavior: "instant" });
+      railPaint(list, items);
+      await animateWater(1, 0, WATER_IN);
+      list.classList.remove("is-water");
+      list.style.filter = "";
+      list.style.removeProperty("--water");
+      resetting = false;
+      schedule();
+    };
+
+    /* User input marks the track busy: autoplay waits until they have finished. */
+    const markBusy = () => {
+      if (resetting) return;
+      userBusy = true;
+      cancelGlide();
+      stopTimer();
+      running(false);
+      clearTimeout(busyTimer);
+    };
+    const finishBusy = () => {
+      clearTimeout(busyTimer);
+      busyTimer = setTimeout(() => {
+        if (dragging) return;
+        userBusy = false;
+        const i = railNearest(list, items);
+        open(i);                   // glide the card they stopped on to the exact centre, restart its timer
+      }, 280);   // a wheel/trackpad gesture counts as finished after 280ms of quiet
+    };
+    list.addEventListener("wheel", e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) markBusy();   // horizontal wheel/trackpad only
+    }, { passive: true });
+    list.addEventListener("touchstart", markBusy, { passive: true });
+
     list.addEventListener("scroll", () => {
       if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; railPaint(list); });
-      clearTimeout(idle);
-      idle = setTimeout(settle, 170);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        railPaint(list, items);
+        if (glideTo !== null) return;   // our own glide: don't open the cards it passes over
+        if (!userBusy || resetting) return;
+        const i = railNearest(list, items);
+        if (i !== active) open(i, { centre: false, restart: false });   // live: follow the centre while scrolling
+      });
+      if (!("onscrollend" in window) && userBusy) finishBusy();
     }, { passive: true });
+    list.addEventListener("scrollend", () => {
+      if (userBusy) finishBusy();
+    });
 
-    let down = null, moved = false, suppressUntil = 0;
+    /* Mouse drag to scroll. */
+    let down = null, dragging = false, suppressClick = 0;
     list.addEventListener("pointerdown", e => {
-      if (e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || resetting) return;
       down = { x: e.clientX, left: list.scrollLeft, id: e.pointerId };
-      moved = false;
     });
     list.addEventListener("pointermove", e => {
       if (!down) return;
       const dx = e.clientX - down.x;
-      if (!moved && Math.abs(dx) < 7) return;
-      if (!moved) {
-        moved = true;
+      if (!dragging && Math.abs(dx) < 7) return;
+      if (!dragging) {
+        dragging = true;
+        markBusy();
         list.classList.add("is-dragging");
         try { list.setPointerCapture(down.id); } catch {}
       }
@@ -2675,139 +2948,54 @@ const DV_FEATURES = [
     const release = () => {
       if (!down) return;
       down = null;
-      if (!moved) return;
-      moved = false;
-      suppressUntil = performance.now() + 400;
+      if (!dragging) return;
+      dragging = false;
+      suppressClick = performance.now() + 350;
       list.classList.remove("is-dragging");
-      settle();
+      finishBusy();
     };
-    list.addEventListener("pointerup", release);
-    list.addEventListener("pointercancel", release);
-    list.addEventListener("pointerleave", release);
+    ["pointerup", "pointercancel", "pointerleave"].forEach(t => list.addEventListener(t, release));
     list.addEventListener("click", e => {
-      if (performance.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); }
+      if (performance.now() < suppressClick) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    list.addEventListener("keydown", e => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const cards = railCards(list);
-      const current = cards.indexOf(document.activeElement.closest(".acc-item"));
-      if (current < 0) return;
-      const next = cards[current + (e.key === "ArrowRight" ? 1 : -1)];
-      if (!next) return;
-      e.preventDefault();
-      next.querySelector(".acc-trigger").focus();
-      if (onPick) onPick(next);
-      else railCentre(list.closest(".acc-shell"), next);
-    });
-  };
-  const render = (items, kind, noChevron = false, scrollOnLoop = false) => `<div class="acc-shell${noChevron ? " no-chevron" : ""}" data-acc-kind="${kind}" data-scroll-on-loop="${scrollOnLoop}">
-    <div class="acc-list${kind === "domains" || kind === "flow" ? " acc-rail" : ""}" role="list">${items.map((item, i) => `<article class="acc-item${i === 0 ? " is-active" : ""}" data-index="${i}" role="listitem">
-      <button class="acc-trigger" id="${kind}-trigger-${i}" type="button" aria-expanded="${i === 0}" aria-controls="${kind}-detail-${i}">
-        <span class="acc-num">${String(i + 1).padStart(2, "0")}</span>
-        <span class="acc-copy"><span class="acc-title">${item.t}</span><span class="acc-summary">${item.r}</span></span>
-        ${noChevron ? "" : '<svg class="acc-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
-      </button>
-      <div class="acc-progress" aria-hidden="true"><i></i></div>
-      <div class="acc-detail" id="${kind}-detail-${i}" role="region" aria-labelledby="${kind}-trigger-${i}" aria-hidden="${i !== 0}"><div class="acc-detail-inner"><p>${item.d}</p></div></div>
-    </article>`).join("")}</div></div>`;
 
-  const domains = DOMAINS.map((d, i) => ({ ...d, d: DOMAIN_DETAILS[i] }));
-  const flow = FLOW_STAGES;
-  document.getElementById("domlist").innerHTML = render(domains, "domains", true, true);
-  document.getElementById("flowAccordion").innerHTML = render(flow, "flow", true, true);
-  document.getElementById("rtlAccordion").innerHTML = render(RTL_FEATURES, "rtl", true);
-  document.getElementById("dvAccordion").innerHTML = render(DV_FEATURES, "dv", true);
-
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration = 6400;
-  document.querySelectorAll(".acc-shell").forEach(shell => {
-    shell.style.setProperty("--acc-duration", duration + "ms");
-    const items = [...shell.querySelectorAll(".acc-item:not([data-clone])")].sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
-    let active = 0, timer = 0, inView = false, cursor = null, normaliseTimer = 0;
-
-    const railList = shell.querySelector(".acc-rail");
-    let settleRail = null;
-    if (railList) {
-      cloneRail(railList);
-      bindRail(railList, card => paint(Number(card.dataset.index), card));
-      settleRail = railList._railSettle;
-    }
-
-    const paint = (next, physical = null, restart = true) => {
-      active = ((next % items.length) + items.length) % items.length;
-      const rail = shell.querySelector(".acc-rail");
-      for (const card of shell.querySelectorAll(".acc-item")) {
-        const selected = Number(card.dataset.index) === active;
-        card.classList.toggle("is-active", selected);
-        if (card.dataset.clone === "1") continue;
-        const trigger = card.querySelector(".acc-trigger");
-        const detail = card.querySelector(".acc-detail");
-        trigger.setAttribute("aria-expanded", String(selected));
-        detail.setAttribute("aria-hidden", String(!selected));
-        detail.inert = !selected;
-      }
-      cursor = physical || (rail ? items[active] : null);
-      if (rail) {
-        railReserve(rail);
-        railCentre(shell, cursor, !reduce && restart);
-        clearTimeout(normaliseTimer);
-        if (cursor && cursor.dataset.clone === "1" && settleRail) {
-          normaliseTimer = setTimeout(settleRail, reduce ? 80 : 800);
-        }
-      }
-      if (restart && inView && !reduce) schedule();
-    };
-
-    const advance = () => {
-      if (!railList) { paint(active + 1); return; }
-      let next = cursor ? cursor.nextElementSibling : null;
-      while (next && !next.classList.contains("acc-item")) next = next.nextElementSibling;
-      if (!next) next = railCards(railList)[0];
-      if (!next) { paint(active + 1); return; }
-      paint(Number(next.dataset.index), next);
-    };
-
-    const schedule = () => {
-      clearTimeout(timer);
-      const progress = items[active].querySelector(".acc-progress i");
-      progress.style.animation = "none";
-      void progress.offsetWidth;
-      progress.style.animation = "";
-      timer = setTimeout(advance, duration);
-    };
-
+    /* Click a card, or arrow keys. */
     shell.addEventListener("click", e => {
-      const trigger = e.target.closest(".acc-trigger");
-      if (!trigger) return;
-      const card = trigger.closest(".acc-item");
-      if (!card) return;
-      paint(Number(card.dataset.index), card);
+      const card = e.target.closest(".acc-trigger") && e.target.closest(".acc-item");
+      if (card && !resetting) open(items.indexOf(card));
+    });
+    list.addEventListener("keydown", e => {
+      if (resetting || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      const i = active + (e.key === "ArrowRight" ? 1 : -1);
+      if (i < 0 || i >= items.length) return;
+      e.preventDefault();
+      items[i].querySelector(".acc-trigger").focus({ preventScroll: true });
+      open(i);
     });
 
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= .18 && document.visibilityState === "visible";
-      shell.classList.toggle("is-running", inView && !reduce);
-      if (inView && !reduce) schedule();
-      else clearTimeout(timer);
-    }, { threshold: [.18, .35] });
-    observer.observe(shell);
-    document.addEventListener("visibilitychange", () => {
-      inView = !document.hidden && shell.getBoundingClientRect().bottom > 0 && shell.getBoundingClientRect().top < innerHeight;
-      shell.classList.toggle("is-running", inView && !reduce);
-      if (inView && !reduce) schedule(); else clearTimeout(timer);
+    watchView(shell, v => {
+      if (v === inView) return;
+      inView = v;
+      if (v) schedule(); else { stopTimer(); running(false); }
     });
-    if (railList) {
-      let resizeFrame = 0;
-      addEventListener("resize", () => {
-        if (resizeFrame) return;
-        resizeFrame = requestAnimationFrame(() => {
-          resizeFrame = 0;
-          railReserve(railList);
-          railCentre(shell, cursor || items[active], false);
-        });
-      });
-    }
-    paint(0, null, false);
+
+    /* Layout: reserve height; keep the open card centred through font loads, resizes and language switches. */
+    const recentre = () => { railReserve(list, items); glide(active, false); railPaint(list, items); };
+    let lastW = 0;
+    new ResizeObserver(() => {
+      const w = list.clientWidth;
+      if (!w || w === lastW) return;
+      lastW = w;
+      recentre();
+    }).observe(list);
+    let textTimer = 0;
+    new MutationObserver(() => { clearTimeout(textTimer); textTimer = setTimeout(recentre, 120); })
+      .observe(list, { characterData: true, childList: true, subtree: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recentre);
+    addEventListener("load", recentre, { once: true });
+
+    setOpen(items, 0);
+    recentre();
   });
 })();
 
@@ -2896,11 +3084,12 @@ const DV_FEATURES = [
     "Copy": "நகல்",
     "Copied!": "நகல் எடுக்கப்பட்டது!",
 
-    "Open to RTL Design & DV roles — 2026": "RTL Design & DV பாத்திரங்களுக்குத் திறந்திருக்கிறது — 2026",
-    "ECE student building toward": "silicon scale அளவில் கட்டமைக்கும் ECE மாணவர் —",
+    "Open to hardware, software & AI/ML roles · 2026": "வன்பொருள், மென்பொருள் & AI/ML பணிகளுக்குத் தயார் · 2026",
+    "ECE student at VIT Chennai working across": "VIT சென்னையில் ECE மாணவர் — பணிபுரியும் துறைகள்:",
+    "hardware": "வன்பொருள்",
+    "software": "மென்பொருள்",
     "and": "மற்றும்",
-    "at silicon scale.": "",
-    "I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.": "நான் வன்பொருளைக் கட்டமைக்கிறேன் — அது வேலை செய்வதற்கான ஆதாரத்துடன். RTL-லிருந்து signoff வரை: assertions, கவரேஜ், டைமிங், சமானத்தன்மை — பத்து துறைகளில், இரண்டில் ஆழமாக: RTL design மற்றும் verification.",
+    "I design analog circuits in Cadence Virtuoso, build accelerators on FPGAs, and write the software and ML models that run on them.": "Cadence Virtuoso-வில் அனலாக் சர்க்யூட்களை வடிவமைக்கிறேன், FPGA-களில் ஆக்சிலரேட்டர்களை உருவாக்குகிறேன், அவற்றில் இயங்கும் மென்பொருள் மற்றும் ML மாடல்களையும் எழுதுகிறேன்.",
     "See what I bring": "நான் என்ன கொண்டு வருகிறேன் என்பதைப் பாருங்கள்",
     "Email me": "எனக்கு மின்னஞ்சல்",
     "Technical domains": "தொழில்நுட்ப துறைகள்",
@@ -2908,7 +3097,7 @@ const DV_FEATURES = [
     "Tools in the stack": "ஸ்டாக்கில் உள்ள கருவிகள்",
     "Focus areas: RTL + DV": "கவனப் பகுதிகள்: RTL + DV",
     "signal flow · rtl → silicon": "சிக்னல் பாய்வு · rtl → silicon",
-    "Open to onsite or hybrid — India / Chennai · though I can work in Bengaluru if needed · available for 2026 internships": "ஆன்சைட் அல்லது ஹைப்ரிட்டிற்குத் திறந்திருக்கிறது — இந்தியா / சென்னை · தேவையெனில் பெங்களூரில்கூட வேலை செய்ய முன்வருகிறேன் · 2026 இன்டர்ன்ஷிப்புகளுக்குக் கிடைக்கும்",
+    "Open to onsite or hybrid · Chennai, India · available for 2026 internships": "ஆன்சைட் அல்லது ஹைப்ரிட் · சென்னை, இந்தியா · 2026 இன்டர்ன்ஷிப்புகளுக்குக் கிடைக்கிறேன்",
     "Nothing is claimed until it is measured": "அளக்கப்படுவதற்கு முன் எதுவும் கூறுவதில்லை",
     "The whole path a signal takes, documented end to end.": "ஒரு சிக்னல் எடுத்துச் செல்லும் முழுப் பாதையும், முதலிலிருந்து கடைசி வரை ஆவணப்படுத்தப்பட்டது.",
 
@@ -2961,8 +3150,21 @@ const DV_FEATURES = [
     "docs live with the code": "ஆவணங்கள் கோடுடன்",
 
     "Coverage": "கவரேஜ்",
-    "Ten domains, not one": "ஒன்றல்ல, பத்து துறைகள்",
-    "A hardware role touches more than the job description. This is the full map of what I work across — the breadth I keep ready behind the two things I do best.": "வன்பொருள் பாத்திரம் வேலை விவரணையைத் தாண்டி நிறைய தொடுகிறது. நான் பணிப்படுத்தும் முழு வரைபடம் இது — நான் சிறப்பாகச் செய்யும் இரண்டு விஷயங்களுக்குப் பின்னால் நான் தயாராக வைத்திருக்கும் பரந்த அகலம்.",
+    "Software: Python, C/C++, Rust, Web": "மென்பொருள்: Python, C/C++, Rust, Web",
+    "Apps · tools · full-stack": "ஆப்கள் · கருவிகள் · ஃபுல்-ஸ்டாக்",
+    "AI/ML + Edge AI": "AI/ML + எட்ஜ் AI",
+    "ML · quantization · edge": "ML · குவான்டைசேஷன் · எட்ஜ்",
+    "Work": "பணிகள்",
+    "Integrated the IHP SG13G2 open PDK into eSim at FOSSEE, IIT Bombay.": "FOSSEE, IIT Bombay-யில் IHP SG13G2 open PDK-ஐ eSim-ல் ஒருங்கிணைத்தேன்.",
+    "Ran a quantized CNN on a Zynq-7010 at 95.88% accuracy.": "Zynq-7010-ல் quantized CNN-ஐ 95.88% துல்லியத்துடன் இயக்கினேன்.",
+    "What I have built so far": "இதுவரை நான் உருவாக்கியவை",
+    "One internship and ten projects, across chips, FPGAs, embedded boards, software and ML.": "ஒரு இன்டர்ன்ஷிப் மற்றும் பத்து திட்டங்கள் — சிப்கள், FPGA, எம்பெட்டட் போர்டுகள், மென்பொருள் மற்றும் ML.",
+    "Hardware": "வன்பொருள்",
+    "Software & AI/ML": "மென்பொருள் & AI/ML",
+    "In progress": "நடைபெறுகிறது",
+    "Projects built": "உருவாக்கிய திட்டங்கள்",
+    "Twelve domains, not one": "ஒன்றல்ல, பன்னிரண்டு துறைகள்",
+    "A hardware role touches more than the job description. This is the full map of what I work across, from silicon and boards to the software and AI/ML that run on them, kept ready behind the two things I do best.": "வன்பொருள் பணி வேலை விவரணையை விட அதிகம் தொடுகிறது. சிலிக்கான், போர்டுகள் முதல் அவற்றில் இயங்கும் மென்பொருள் மற்றும் AI/ML வரை நான் பணிபுரியும் முழு வரைபடம் இது.",
     "Digital Logic + RTL Verilog": "டிஜிட்டல் லாஜிக் + RTL Verilog",
     "SystemVerilog + UVM Verification": "SystemVerilog + UVM வெரிஃபிகேஷன்",
     "VLSI Backend, STA, DFT, Low Power": "VLSI பேக்எண்ட், STA, DFT, லோ பவர்",
@@ -3043,7 +3245,7 @@ const DV_FEATURES = [
     "Looking for an RTL design or DV intern?": "RTL design அல்லது DV intern தேடுகிறீர்களா?",
     "I am looking for a team where I can be useful early and keep climbing. If you have an opening for an RTL design, design verification, or SoC integration role, I would like to hear about it — and I am happy to walk you through my designs, testbenches and results first.": "ஆரம்பத்திலேயே பயனுள்ளவனாக இருந்து தொடர்ந்து ஏறக்கூடிய ஒரு குழுவைத் தேடுகிறேன். RTL design, design verification அல்லது SoC integration பாத்திரத்திற்கு ஒரு வெற்றிடம் இருந்தால், அதைப் பற்றிக் கேட்க விரும்புகிறேன் — என் டிசைன்கள், testbench-கள், முடிவுகள் வழியாக முதலில் உங்களை அழைத்துச் செல்வதில் மகிழ்ச்சி.",
     "Send me an email": "எனக்கு ஒரு மின்னஞ்சல் அனுப்புங்கள்",
-    "RTL to silicon · 10 domains · evidence first": "RTL to silicon · 10 துறைகள் · முதலில் ஆதாரம்"
+    "RTL to silicon · 12 domains · evidence first": "RTL to silicon · 12 துறைகள் · முதலில் ஆதாரம்"
   };
 
   const ATTRS = ["aria-label", "title", "placeholder", "alt"];
@@ -3206,13 +3408,14 @@ const DV_FEATURES = [
   if (!scr) return;
   const SECTIONS = [
     { id: "top", n: "00", en: "Intro",    ta: "தொடக்கம்" },
-    { id: "focus", n: "01", en: "Focus",  ta: "கவனம்" },
-    { id: "domains", n: "02", en: "Domains", ta: "துறைகள்" },
-    { id: "flow", n: "03", en: "Flow",    ta: "பாய்வு" },
-    { id: "toolchain", n: "04", en: "Toolchain", ta: "கருவிச் சங்கிலி" },
-    { id: "contact", n: "05", en: "Contact", ta: "தொடர்பு" }
+    { id: "work", n: "01", en: "Work",    ta: "பணிகள்" },
+    { id: "focus", n: "02", en: "Focus",  ta: "கவனம்" },
+    { id: "domains", n: "03", en: "Domains", ta: "துறைகள்" },
+    { id: "flow", n: "04", en: "Flow",    ta: "பாய்வு" },
+    { id: "toolchain", n: "05", en: "Toolchain", ta: "கருவிச் சங்கிலி" },
+    { id: "contact", n: "06", en: "Contact", ta: "தொடர்பு" }
   ];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = false;
 
   function render(){
     const ta = document.documentElement.lang === "ta";
@@ -3245,7 +3448,7 @@ const DV_FEATURES = [
     if (!b) return;
     const el = document.getElementById(b.dataset.target);
     if (!el) return;
-    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    window.pageGlide(el.getBoundingClientRect().top + scrollY);
   });
 
   addEventListener("scroll", setActive, { passive: true });
@@ -3265,7 +3468,7 @@ const DV_FEATURES = [
   const els = document.querySelectorAll(".rv");
 
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = false;
 
 
   if (!("IntersectionObserver" in window) || reduceMotion) {
@@ -3316,7 +3519,7 @@ const DV_FEATURES = [
   const progress = document.getElementById("progress");
 
 
-  if (progress && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (progress && !false) {
 
 
     let ticking = false;
@@ -3358,7 +3561,7 @@ const DV_FEATURES = [
   if (!counters.length) return;
 
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false;
 
 
   if (!("IntersectionObserver" in window)) {
@@ -3487,7 +3690,7 @@ const DV_FEATURES = [
   const NAV_OFFSET = 64;
 
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false;
 
 
   const links = document.querySelectorAll('a[href^="#"], a[data-smooth]');
@@ -3526,7 +3729,7 @@ const DV_FEATURES = [
       const y = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET + 1;
 
 
-      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      window.pageGlide(y);
 
 
       history.replaceState(null, "", id);
@@ -3547,7 +3750,7 @@ const DV_FEATURES = [
 (function parallaxHero(){
 
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (false) return;
 
 
   const bg = document.querySelector(".hero-bg");
