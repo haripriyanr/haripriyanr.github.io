@@ -1,0 +1,6 @@
+# Only the website is published; everything else stays local
+*
+!.gitignore
+!index.html
+!README.md
+!resume.pdf

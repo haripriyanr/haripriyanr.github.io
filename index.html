@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-theme="dark">
+
+
+<head>
+
+
+<meta charset="utf-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Haripriyan R — RTL Design &amp; Design Verification</title>
+
+
+<meta name="description" content="Haripriyan R — ECE student targeting RTL design and design verification roles. Portfolio covering the full signal path: RTL, UVM, STA, DFT, CDC and SoC integration.">
+
+
+<meta name="color-scheme" content="dark light">
+
+
+<meta property="og:type" content="profile">
+
+
+<meta property="og:title" content="Haripriyan R — RTL Design &amp; Design Verification">
+
+
+<meta property="og:description" content="ECE student building depth across RTL, UVM verification, STA, DFT and CDC — reasoning across the whole signal path from RTL to silicon.">
+
+
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M5 20h4l3-9 4 14 3-8h8' fill='none' stroke='%2338e8c0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M5 20h4l3-9 4 14 3-8h8' fill='none' stroke='%2338e8c0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+<style>
+
+
+*,*::before,*::after{box-sizing:border-box}
+
+
+:root{
+
+
+  /* global responsive scale — all major layout dimensions derive from viewport + content constraints */
+  --page-gutter:clamp(.75rem, 2.4vw, 1.5rem);
+  --section-pad:clamp(3.6rem, 8vw, 7.6rem);
+  --card-gap:clamp(.65rem, 1.2vw, 1.1rem);
+  --section-title-size:clamp(1.9rem, 4.2vw, 3.1rem);
+  --body-size:clamp(.94rem, .95vw, 1.08rem);
+  --shell-left:clamp(72px, 13vw, 200px);
+  --shell-right:clamp(.75rem, 4vw, 5rem);
+  --grid-auto:minmax(min(100%, 280px), 1fr);
+
+
+  --font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+
+
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+
+
+  --wrap:1180px;
+
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+
+  --maxw:1180px;
+
+
+  --ac:#38e8c0; --ac-2:#5b8cff; --ac-3:#ffb454; --ac-4:#c77dff;
+  --glass:#070a0f;
+
+  /* dark theme (default) */
+  color-scheme:dark;
+  --bg:#05060a;
+  --bg-2:#0b0f16;
+  --tx:#eef3fa;
+  --tx-2:#a9b6c9;
+  --tx-3:#7c8a9e;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.24);
+  --glow:rgba(56,232,192,.50);
+  --shade:rgba(255,255,255,.04);
+
+
+}
+
+
+/* light theme */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --bg-2:#e7edf6;
+  --glass:rgba(255,255,255,.72);
+  --tx:#0b1220;
+  --tx-2:#3e4a5e;
+  --tx-3:#5f6c81;
+  --line:rgba(11,18,32,.13);
+  --line-2:rgba(11,18,32,.30);
+  --ac:#0a7d68; --ac-2:#3d6fe0; --ac-3:#b26a10; --ac-4:#7c4fd4;
+  --glow:rgba(10,125,104,.40);
+  --shade:rgba(11,18,32,.05);
+}
+
+
+html[data-theme="light"] .stars{opacity:.5; filter:invert(1)}
+
+
+html[data-theme="light"] .orb{opacity:.55}
+
+
+html[data-theme="light"] .orb.a{background:radial-gradient(circle, rgba(10,125,104,.48), transparent 68%)}
+
+
+html[data-theme="light"] .orb.b{background:radial-gradient(circle, rgba(91,140,255,.40), transparent 68%)}
+
+
+/* ---------- floating section navigator (detached scrollbar) ---------- */
+*{scrollbar-width:none}
+::-webkit-scrollbar{width:0; height:0; display:none}
+.scr{
+  position:fixed; top:0; bottom:0; left:28px; right:auto; transform:none; z-index:80;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:.62rem;
+  margin:0; padding:0; list-style:none;
+  opacity:0; pointer-events:none; transition:opacity .45s var(--ease);
+}
+.scr.on{opacity:1}
+.scr-item{pointer-events:auto}
+.scr-item{
+  display:flex; align-items:center; gap:.55rem; cursor:pointer; white-space:nowrap;
+  background:none; border:0; padding:.2rem 0; text-decoration:none;
+  color:var(--tx-3); font-family:inherit; font-size:.72rem; font-weight:560; line-height:1;
+  transition:color .45s var(--ease), font-size .45s var(--ease), transform .45s var(--ease), opacity .45s var(--ease);
+  opacity:0; transform:translateX(-10px); pointer-events:auto;
+}
+/* staggered entrance once shown */
+.scr.on .scr-item{opacity:.72; transform:translateX(0)}
+.scr.on .scr-item:nth-child(1){transition-delay:.04s}
+.scr.on .scr-item:nth-child(2){transition-delay:.10s}
+.scr.on .scr-item:nth-child(3){transition-delay:.16s}
+.scr.on .scr-item:nth-child(4){transition-delay:.22s}
+.scr.on .scr-item:nth-child(5){transition-delay:.28s}
+.scr.on .scr-item:nth-child(6){transition-delay:.34s}
+.scr-item .scr-num{font-family:var(--font-mono); font-size:.62rem; letter-spacing:.06em; color:inherit; opacity:.8; transition:inherit}
+.scr-item .scr-label{transition:inherit}
+.scr-item .scr-tick{width:14px; height:1px; background:currentColor; opacity:.55; transition:width .45s var(--ease), opacity .45s var(--ease), box-shadow .45s var(--ease); order:3; flex:none}
+.scr-item:hover{color:var(--tx-2); opacity:1}
+.scr-item.active{
+  color:var(--ac); font-size:.9rem; font-weight:720; opacity:1;
+  transform:translateX(3px); transition-delay:0s;
+}
+.scr-item.active .scr-num{color:var(--ac); opacity:1}
+.scr-item.active .scr-tick{width:30px; opacity:1; box-shadow:0 0 7px color-mix(in srgb,var(--ac) 70%,transparent)}
+.scr-item.active .scr-label{color:var(--ac)}
+@media (max-width:900px){.scr{display:none}}
+@media print{.scr{display:none}}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+
+
+body{
+
+
+  margin:0; background:var(--bg); color:var(--tx); transition:background-color .35s var(--ease), color .35s var(--ease);
+
+
+  font-family:var(--font-sans); font-size:16.5px; line-height:1.62;
+
+
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+
+
+  overflow-x:hidden;
+
+
+}
+
+
+body::before{
+
+
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+
+
+  background:
+
+
+    radial-gradient(820px 460px at 82% -4%, color-mix(in srgb,var(--ac) 14%,transparent), transparent 62%),
+
+
+    radial-gradient(680px 400px at 4% 4%, color-mix(in srgb,var(--ac-2) 12%,transparent), transparent 60%);
+
+
+  opacity:.9;
+
+
+}
+
+
+img,canvas,svg{display:block; max-width:100%}
+
+
+a{color:inherit}
+
+
+h1,h2,h3,h4{line-height:1.12; letter-spacing:-.022em; margin:0; font-weight:660}
+
+
+p{margin:0}
+
+
+ul{margin:0; padding:0; list-style:none}
+
+
+code,kbd{font-family:var(--font-mono); font-size:.885em}
+
+
+:focus-visible{outline:2px solid var(--ac); outline-offset:3px; border-radius:4px}
+
+
+::selection{background:color-mix(in srgb,var(--ac) 34%,transparent); color:var(--tx)}
+
+
+.wrap{width:min(100% - (var(--page-gutter) * 2),var(--wrap)); margin-inline:auto; position:relative; z-index:1}
+html[lang="ta"] .wrap{width:min(100% - (var(--page-gutter) * 1.4),var(--wrap))}
+
+
+
+/* reserve room for the floating section navigator so content never runs under it */
+@media (min-width:901px){
+  .wrap.acc-wide{width:auto;max-width:none;margin-left:var(--shell-left);margin-right:var(--shell-right);padding:0!important}
+  .wrap, .wrap.hero-in{padding-left:clamp(120px,13vw,168px); padding-right:0}
+  .wrap.foot{padding-left:clamp(120px,13vw,168px); padding-right:0}
+}
+
+
+.skip{position:absolute; left:-9999px; top:0; z-index:100; background:var(--ac); color:#04070c; padding:.7rem 1.1rem; border-radius:0 0 var(--r-sm) 0; font-weight:650}
+
+
+.skip:focus{left:0}
+
+
+.sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+
+
+
+
+/* ---------- glass surface ---------- */
+
+
+.glass{
+
+
+  background:color-mix(in srgb,var(--glass) 52%,transparent);
+
+
+  backdrop-filter:blur(22px) saturate(180%);
+
+
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+
+
+  border:1px solid var(--line);
+
+
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.10);
+
+
+  position:relative;
+
+
+}
+
+
+.glass::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:.5;
+
+
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+
+
+
+
+/* ---------- header ---------- */
+
+
+.hdr{
+
+
+  position:fixed; top:0; left:0; right:0; z-index:60;
+
+
+  background:color-mix(in srgb,var(--bg) 76%,transparent);
+
+
+  backdrop-filter:blur(18px) saturate(160%);
+
+
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+
+
+  border-bottom:1px solid var(--line);
+
+
+  transition:background .28s var(--ease), border-color .28s var(--ease);
+
+
+}
+
+
+.hdr{
+  --header-gap:clamp(.18rem, .35vw, .44rem);
+  --header-action-pad-x:clamp(.55rem, .82vw, 1.05rem);
+  --header-action-font:clamp(.72rem, .78vw, .855rem);
+  --header-brand-min:clamp(112px, 12vw, 156px);
+}
+.hdr .in{
+
+
+  display:flex; align-items:center; justify-content:space-between; gap:var(--header-gap);
+
+
+  height:64px; padding:0 1.4rem;
+
+
+}
+
+
+.brand{display:flex; align-items:center; gap:.6rem; font-weight:680; letter-spacing:-.02em; text-decoration:none; white-space:nowrap}
+
+
+.brand .mark{width:31px; height:31px; border-radius:9px; background:linear-gradient(145deg,var(--ac),var(--ac-2)); display:grid; place-items:center; color:#04070c; flex:none; font-family:var(--font-mono); font-weight:800; font-size:.8rem; letter-spacing:-.04em; position:relative; overflow:hidden; box-shadow:0 6px 18px -8px var(--glow), inset 0 1px 0 rgba(255,255,255,.45)}
+
+
+.brand .mark::after{content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%); transform:translateX(-135%); transition:transform .65s var(--ease)}
+
+
+.brand:hover .mark::after{transform:translateX(135%)}
+
+
+.brand small{font-family:var(--font-mono); font-weight:500; font-size:.68rem; color:var(--tx-3); letter-spacing:.02em}
+
+
+.nav-links{display:flex; align-items:center; gap:var(--header-gap,clamp(.18rem,.35vw,.44rem)); margin-left:auto}
+.nav-links a.btn,.nav-links a.btn-ghost{padding-left:var(--header-action-pad-x);padding-right:var(--header-action-pad-x);font-size:var(--header-action-font)}
+
+
+.nav-links a{
+
+
+  text-decoration:none; color:var(--tx-2); font-size:.855rem; font-weight:520;
+
+
+  position:relative; padding:.5rem .62rem; border-radius:var(--r-sm);
+  transition:color .22s cubic-bezier(.23,1,.32,1), background .22s ease;
+
+
+}
+
+
+.nav-links a:not(.btn):not(.btn-ghost)::after{
+  content:""; position:absolute; left:.62rem; right:.62rem; bottom:.24rem; height:1.5px;
+  border-radius:99px; background:linear-gradient(90deg,var(--ac),var(--ac-2));
+  transform:scaleX(0); transform-origin:left center; opacity:.9;
+  transition:transform .28s cubic-bezier(.23,1,.32,1),opacity .2s ease;
+}
+html[data-theme="light"] .nav-links a:not(.btn):not(.btn-ghost)::after{
+  background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac-2) 72%,var(--tx)));
+}
+.nav-links a:not(.btn):not(.btn-ghost):focus-visible{color:var(--tx);background:transparent}
+.nav-links a:not(.btn):not(.btn-ghost):focus-visible::after{transform:scaleX(1)}
+.nav-links a:not(.btn):not(.btn-ghost):focus-visible{outline:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .nav-links a:not(.btn):not(.btn-ghost):hover{color:var(--tx);background:transparent}
+  .nav-links a:not(.btn):not(.btn-ghost):hover::after{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){.nav-links a::after{transition:none}}
+
+
+/* ---------- buttons (global) ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem; text-decoration:none;
+  font-size:.875rem; font-weight:600; color:var(--tx); cursor:pointer;
+  background:var(--glass); border:1px solid var(--line); border-radius:var(--r-pill);
+  padding:.62rem 1.25rem; white-space:nowrap;
+  position:relative; overflow:hidden; isolation:isolate;
+  transition:transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease), color .3s var(--ease);
+}
+.btn svg{width:17px; height:17px; flex:none; position:relative; z-index:1}
+.btn::before{
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+  transform:translateX(-102%); transition:transform .38s var(--ease);
+}
+.btn:hover{transform:translateY(-2px); border-color:transparent; color:#04070c; box-shadow:0 12px 26px -14px var(--glow)}
+.btn:hover::before{transform:translateX(0)}
+html[data-theme="light"] .btn:hover{color:#ffffff}
+.btn-p{
+  color:#04070c; border-color:transparent;
+  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+  box-shadow:0 10px 26px -14px var(--glow);
+}
+.btn-p:hover{box-shadow:0 15px 32px -14px var(--glow); background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 88%,#fff),color-mix(in srgb,var(--ac) 62%,var(--ac-2)))}
+html[data-theme="light"] .btn-p,
+html[data-theme="light"] .fab .fab-btn,
+html[data-theme="light"] .chip[aria-pressed="true"],
+html[data-theme="light"] .field button,
+html[data-theme="light"] .nav-links a.btn{color:#ffffff}
+
+
+.nav-links a.btn{
+  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+  border-color:transparent; color:#04070c; box-shadow:0 8px 22px -14px var(--glow);
+  border-radius:999px;
+  position:relative; z-index:0; overflow:hidden;
+}
+.nav-links a.btn::before{
+  display:block;inset:1px;z-index:1;border-radius:inherit;pointer-events:none;
+  clip-path:inset(0 round 999px);
+  background:linear-gradient(108deg,transparent 22%,rgba(255,255,255,.26) 48%,transparent 72%);
+  transform:translateX(-135%);transition:transform .62s cubic-bezier(.23,1,.32,1);
+}
+.nav-links a.btn:hover::before{transform:translateX(135%)}
+/* Glow stays inside pill; no conic ring or blur may leak into header background. */
+.nav-links a.btn::after{
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 55%,rgba(255,255,255,.10));
+  filter:none; opacity:.16;
+  animation:glowSweepInner .62s var(--ease) 1;
+  animation-play-state:paused;
+  transform:translateX(-110%);
+}
+@supports not (background:linear-gradient(red, blue)){
+  .nav-links a.btn::after{animation:none; opacity:.12; background:transparent}
+}
+@property --glow-a{syntax:"<angle>"; initial-value:0deg; inherits:false}
+@keyframes glowSweepInner{from{transform:translateX(-110%)} to{transform:translateX(110%)}}
+.nav-links a.btn:hover::after{
+  opacity:.78; filter:none;
+  animation-play-state:running;
+}
+/* keep the inner sweep contained for its full duration after cursor leaves */
+.nav-links a.btn.sweeping::after{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){
+  .nav-links a.btn::after{animation:none; opacity:.5}
+  .nav-links a.btn:hover::after{opacity:.85}
+}
+/* light theme: softer glow, correct accent mixing on pale bg */
+html[data-theme="light"] .nav-links a.btn{
+  background:linear-gradient(135deg,#147f91,#3d73c9);
+  color:#ffffff !important;
+  border-color:transparent !important;
+  box-shadow:0 7px 18px -13px rgba(35,104,150,.46);
+}
+html[data-theme="light"] .nav-links a.btn::before{
+  background:linear-gradient(108deg,transparent 20%,rgba(255,255,255,.38) 48%,transparent 74%);
+  transition-duration:.48s;
+}
+html[data-theme="light"] .nav-links a.btn::after{
+  background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 58%,rgba(255,255,255,.16));
+  filter:none; opacity:.12;
+}
+html[data-theme="light"] .nav-links a.btn:hover::after{opacity:.48; filter:none}
+html[data-theme="light"] .nav-links a.btn.sweeping::after{opacity:.48}
+html[data-theme="light"] .fab{
+  border-color:rgba(11,18,32,.10);
+  background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(231,237,246,.72));
+  box-shadow:0 16px 42px -28px rgba(11,18,32,.34),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme="light"] .fab::before{
+  opacity:.48;
+  mask-image:radial-gradient(ellipse at center,#000 18%,rgba(0,0,0,.55) 58%,transparent 76%);
+}
+html[data-theme="light"] .nav-links a.btn:hover{
+  background:linear-gradient(135deg,#16879a,#467ecf);
+  box-shadow:0 10px 24px -13px rgba(35,104,150,.62);
+}
+html[data-theme="light"] .nav-links a.btn-ghost{
+  background:rgba(255,255,255,.92) !important;
+  color:var(--tx) !important;
+  border-color:rgba(11,18,32,.12) !important;
+  box-shadow:0 8px 22px -18px rgba(11,18,32,.22);
+}
+
+
+.nav-links a.btn:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 88%,#fff),color-mix(in srgb,var(--ac) 62%,var(--ac-2)))}
+
+
+/* Resume ghost pill (PDF) */
+.nav-links a.btn-ghost{
+  display:inline-flex; align-items:center; gap:.45rem; white-space:nowrap;
+  padding:.5rem 1.05rem; border-radius:999px; border:1px solid var(--line);
+  background:var(--glass); color:var(--tx); font-size:.845rem; font-weight:600; text-decoration:none;
+  transition:transform .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.nav-links a.btn-ghost svg{width:15px; height:15px; flex:none; transition:transform .2s var(--ease)}
+.nav-links a.btn-ghost:hover{
+  color:var(--ac); border-color:color-mix(in srgb,var(--ac) 45%,var(--line));
+  background:color-mix(in srgb,var(--ac) 8%,transparent); transform:translateY(-2px);
+  box-shadow:0 10px 22px -14px var(--glow);
+}
+.nav-links a.btn-ghost:hover svg{transform:translateY(2px)}
+
+
+.icon-btn{
+
+
+  flex:none; width:36px; height:36px; display:grid; place-items:center; cursor:pointer;
+
+
+  background:var(--glass); border:1px solid var(--line); border-radius:var(--r-sm); color:var(--tx-2);
+
+
+  transition:color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+
+
+}
+
+
+.icon-btn:hover{color:var(--ac); border-color:var(--line-2); background:var(--glass)}
+
+
+.icon-btn svg{width:17px; height:17px; transition:transform .5s var(--ease),opacity .35s var(--ease); position:relative; z-index:1}
+
+
+.icon-btn{position:relative; overflow:hidden}
+
+
+.icon-btn .splash{position:absolute; inset:0; border-radius:inherit; z-index:0; background:radial-gradient(circle,color-mix(in srgb,var(--ac) 55%,transparent) 0%,transparent 72%); transform:scale(0); opacity:0; transition:transform .55s var(--ease),opacity .55s var(--ease); pointer-events:none}
+
+
+.icon-btn.splashing .splash{transform:scale(3); opacity:.55}
+
+
+.icon-btn.splashing svg{transform:rotate(240deg) scale(.78); opacity:.45}
+
+
+.icon-btn .sun{display:none}
+
+
+html[data-theme="light"] .icon-btn .moon{display:none}
+
+
+html[data-theme="light"] .icon-btn .sun{display:block}
+
+
+/* ---------- language switcher ---------- */
+.lang{position:relative; display:flex; align-items:center}
+.lang-btn{
+  display:inline-flex; width:auto; height:auto; min-height:34px; padding:.4rem .85rem; gap:.42rem;
+  font-size:.795rem; font-weight:600; color:var(--tx-2);
+  border-radius:999px;                 /* rounded pill, not square-8px */
+}
+.lang-btn:hover{color:var(--tx); border-color:var(--line-2)}
+.lang-btn svg{width:15px; height:15px; flex:none}
+.lang-btn .lang-cur{line-height:1}
+.lang-btn .chev{width:11px; height:11px; transition:transform .22s var(--ease)}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{min-width:196px; margin:0; padding:.5rem; list-style:none; z-index:90;
+  position:absolute; top:calc(100% + .7rem); right:0;
+  display:flex; flex-direction:column; gap:.3rem; overflow:hidden;
+  background:color-mix(in srgb,var(--glass) 94%,transparent);
+  backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--line); border-radius:var(--r-md);
+  box-shadow:0 26px 54px -26px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:0; transform:translateY(-10px) scale(.95); transform-origin:top right; pointer-events:none;
+  transition:opacity .24s var(--ease), transform .24s var(--ease);
+}
+.lang.open .lang-menu{opacity:1; transform:none; pointer-events:auto}
+.lang-menu li{
+  padding:.72rem .95rem; border-radius:12px; font-size:.9rem; font-weight:560; color:var(--tx-2); cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:.7rem;
+  opacity:0; transform:translateY(8px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), background .15s var(--ease), color .15s var(--ease);
+}
+.lang.open .lang-menu li{opacity:1; transform:none}
+.lang.open .lang-menu li:nth-child(1){transition-delay:.06s}
+.lang.open .lang-menu li:nth-child(2){transition-delay:.13s}
+.lang.open .lang-menu li:nth-child(3){transition-delay:.2s}
+.lang.open .lang-menu li:nth-child(4){transition-delay:.27s}
+.lang-menu li:hover{background:color-mix(in srgb,var(--ac) 13%,transparent); color:var(--tx); transform:translateX(3px)}
+.lang-menu li[aria-selected="true"]{background:color-mix(in srgb,var(--ac) 15%,transparent); color:var(--tx); font-weight:650}
+.lang-menu li[aria-selected="true"]::after{content:"✓"; color:var(--ac); font-weight:700}
+@media (max-width:760px){.lang-btn .lang-cur{display:none}}
+@media (prefers-reduced-motion:reduce){.lang-menu, .lang-menu li{transition:none; opacity:1; transform:none}}
+
+
+/* tamil typography */
+html[lang="ta"] body{line-height:1.78}
+html[lang="ta"] .btn{white-space:normal}
+html[lang="ta"] .nav-links{gap:.16rem}
+html[lang="ta"] .nav-links a:not(.btn):not(.btn-ghost){font-size:clamp(.68rem,.72vw,.78rem);padding-left:clamp(.38rem,.55vw,.58rem);padding-right:clamp(.38rem,.55vw,.58rem)}
+html[lang="ta"] .nav-links a.btn,
+html[lang="ta"] .nav-links a.btn-ghost{padding-left:.78rem;padding-right:.78rem;font-size:.78rem;white-space:nowrap}
+html[lang="ta"] .lang-btn{padding-left:.48rem;padding-right:.48rem}
+html[lang="ta"] .hero h1{letter-spacing:-.02em}
+html[lang="ta"] .lang-menu li{line-height:1.5}
+html[lang="ta"] .eyebrow{font-family:var(--font-sans); text-transform:none; letter-spacing:.03em; font-size:.76rem; padding:.4rem .8rem}
+html[lang="ta"] .hero-note{font-family:var(--font-sans); letter-spacing:0}
+html[lang="ta"] .foot .mono, html[lang="ta"] .mono{font-family:var(--font-sans); letter-spacing:0}
+html[lang="ta"] .stat span{letter-spacing:.04em}
+html[lang="ta"] .card-kick, html[lang="ta"] .qa-id{letter-spacing:.05em}
+
+
+@media (prefers-reduced-motion:reduce){.icon-btn .splash{display:none}.icon-btn.splashing svg{transform:none}}
+
+
+
+
+
+/* ---------- hero ---------- */
+
+
+.hero{position:relative; min-height:100svh; display:grid; place-items:center; overflow:hidden; padding-top:clamp(2.4rem,6vw,4.4rem); text-align:center}
+
+
+.hero-bg{position:absolute; inset:-16% -12% 8% -12%; z-index:0; overflow:hidden; pointer-events:none; will-change:transform}
+
+
+.orb{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; will-change:transform}
+
+
+.orb.a{width:540px; height:540px; left:6%; top:16%; background:radial-gradient(circle, rgba(56,232,192,.55), transparent 68%)}
+
+
+.orb.b{width:680px; height:680px; right:2%; top:4%; background:radial-gradient(circle, rgba(91,140,255,.45), transparent 68%)}
+
+
+.stars{position:absolute; inset:-30% -20% 0 -20%; background-image:
+
+
+  radial-gradient(1.4px 1.4px at 22px 30px, rgba(255,255,255,.75), transparent),
+
+
+  radial-gradient(1px 1px at 90px 70px, rgba(255,255,255,.5), transparent),
+
+
+  radial-gradient(1.3px 1.3px at 160px 120px, rgba(255,255,255,.6), transparent),
+
+
+  radial-gradient(1px 1px at 240px 40px, rgba(255,255,255,.4), transparent),
+
+
+  radial-gradient(1.2px 1.2px at 330px 100px, rgba(255,255,255,.55), transparent),
+
+
+  radial-gradient(1px 1px at 410px 60px, rgba(255,255,255,.4), transparent);
+
+
+  background-size:240px 240px; opacity:.55; animation:drift 22s linear infinite}
+
+
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(240px,180px,0)}}
+
+
+.hero-in{position:relative; z-index:2; padding:clamp(2.6rem,6vw,4.4rem) 0}
+
+
+.hero .eyebrow{
+
+
+  display:inline-flex; align-items:center; gap:.5rem; font-family:var(--font-mono);
+
+
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac);
+
+
+  padding:.34rem .68rem; border:1px solid var(--line); border-radius:var(--r-pill); background:var(--glass);
+
+
+}
+
+
+.hero .eyebrow::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+
+
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.4rem); letter-spacing:-.038em; font-weight:700}
+
+
+.hero h1 .nm{display:block}
+
+
+.hero h1 .rl{
+
+
+  display:block; margin-top:.75rem; font-size:clamp(.98rem,1.85vw,1.24rem); font-weight:520;
+
+
+  letter-spacing:-.008em; color:var(--tx-2);
+
+
+}
+
+
+.hero h1 .rl b{color:var(--ac); font-weight:640}
+
+
+.hero p.lede{margin-top:1.5rem; color:var(--tx-2); font-size:clamp(1rem,1.35vw,1.09rem); max-width:64ch; margin-inline:auto}
+
+
+.hero-cta{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:2rem}
+
+
+.hero-note{margin-top:1.15rem; font-size:.8rem; color:var(--tx-3); font-family:var(--font-mono); text-align:center}
+
+
+
+
+
+/* ---------- stats band ---------- */
+
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:clamp(2.4rem,5vw,3.8rem); background:var(--line); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; max-width:640px; margin-inline:auto}
+
+
+.stat{background:var(--bg); padding:1.15rem 1.05rem; position:relative; z-index:1}
+
+
+.stat b{display:block; font-size:clamp(1.5rem,3.1vw,1.98rem); font-weight:690; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+
+
+.stat span{display:block; font-size:.755rem; color:var(--tx-3); text-transform:uppercase; letter-spacing:.1em; margin-top:.28rem; font-weight:560}
+
+
+
+
+
+/* ---------- sections ---------- */
+
+
+section{position:relative; z-index:1}
+main{counter-reset:sec}
+
+
+.pad{padding:var(--section-pad) 0; counter-increment:sec}
+h2.sec{font-size:var(--section-title-size)}
+.lede{font-size:var(--body-size)}
+
+
+.sec-head{max-width:72ch; margin-bottom:3rem; position:relative}
+
+
+.eyebrow{
+
+
+  display:inline-flex; align-items:center; gap:.5rem; font-family:var(--font-mono);
+
+
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac);
+
+
+  padding:.34rem .68rem; border:1px solid var(--line); border-radius:var(--r-pill); background:var(--glass);
+
+
+}
+
+
+.eyebrow::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+
+
+/* pcmp-style numbered kicker: COVERAGE · 02 */
+.sec-head .eyebrow::after{
+  content:"· " counter(sec, decimal-leading-zero);
+  color:var(--tx-3); letter-spacing:.1em;
+}
+
+
+/* editorial hairline above each section */
+section.pad::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb,var(--line) 90%,transparent) 12%, color-mix(in srgb,var(--line) 90%,transparent) 88%, transparent);
+}
+
+
+h2.sec{font-size:clamp(1.9rem,4.2vw,3.1rem); margin:1.25rem 0 .8rem; letter-spacing:-.015em; line-height:1.12}
+
+
+.lede{color:var(--tx-2); font-size:clamp(1rem,1.35vw,1.09rem); max-width:66ch}
+
+
+
+
+
+/* focus */
+
+
+.split{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,3.8vw,3rem)}
+
+
+.pane{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:clamp(1.8rem,3.8vw,3rem) 0;position:relative;overflow:visible;box-shadow:none;transition:none}
+.pane-dv{grid-template-columns:minmax(300px,.85fr) minmax(0,1.35fr)}
+.pane-visual{width:100%;margin:0;aspect-ratio:1.28;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--glass) 62%,var(--bg-2));box-shadow:0 20px 46px -34px rgba(0,0,0,.65);align-self:start;position:sticky;top:calc(64px + 1.2rem)}
+.pane-visual svg{display:block;width:100%;height:100%}
+.pane-visual .v-grid{stroke:color-mix(in srgb,var(--line) 75%,transparent);stroke-width:1}
+.pane-visual .v-trace{fill:none;stroke:color-mix(in srgb,var(--ac) 78%,var(--ac-2));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pane-visual .v-node{fill:color-mix(in srgb,var(--glass) 88%,var(--bg));stroke:color-mix(in srgb,var(--line-2) 85%,var(--ac));stroke-width:1.4}
+.pane-visual .v-node-hot{fill:color-mix(in srgb,var(--ac) 14%,var(--glass));stroke:var(--ac);stroke-width:1.6}
+.pane-visual .v-label{fill:var(--tx-2);font:600 10px var(--font-mono);letter-spacing:.08em}
+.pane-visual .v-muted{fill:var(--tx-3);font:500 8px var(--font-mono);letter-spacing:.07em}
+.pane-visual .v-wave{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pane-visual .v-wave-alt{fill:none;stroke:var(--ac-2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.pane-visual .v-ok{fill:color-mix(in srgb,var(--ac) 16%,var(--glass));stroke:var(--ac);stroke-width:1.3}
+.pane::before{display:none}
+.pane:hover{border-color:var(--line);transform:none;box-shadow:none}
+
+
+.pane-h{display:flex; align-items:center; gap:.8rem; margin-bottom:.5rem}
+
+
+.pane-h .badge{
+  font-family:var(--font-mono); font-size:.62rem; letter-spacing:.13em; text-transform:uppercase;
+  padding:.3rem .58rem; border-radius:7px;
+  background:color-mix(in srgb,var(--ac) 14%,transparent); color:var(--ac);
+  border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);
+}
+
+
+.pane h3{font-size:1.3rem; letter-spacing:-.01em; line-height:1.2}
+
+
+.pane>p{color:var(--tx-2); font-size:.92rem; margin-top:.7rem; line-height:1.62; max-width:56ch}
+
+
+.chk{margin-top:1.35rem;display:grid;gap:.65rem;counter-reset:chk}
+
+
+.chk li{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.9rem;align-items:start;font-size:.9rem;color:var(--tx-2);padding:1rem 1.1rem;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass) 68%,transparent);counter-increment:chk;transition:border-color .2s ease,background .2s ease}
+.chk li:hover{background:color-mix(in srgb,var(--glass) 82%,transparent);border-color:var(--line)}
+.chk li::marker{content:""}
+.chk li::before{content:counter(chk,decimal-leading-zero);font:600 .72rem var(--font-mono);letter-spacing:.04em;color:var(--ac);padding-top:.18rem}
+.chk li span{display:block;line-height:1.62}
+
+
+.chk li b{display:block;color:var(--tx);font-size:.98rem;font-weight:650;margin-bottom:.3rem}
+
+
+.chk li code{font-family:var(--font-mono); font-size:.82em; color:var(--ac); background:color-mix(in srgb,var(--ac) 10%,transparent); padding:.06em .4em; border-radius:5px; border:1px solid color-mix(in srgb,var(--ac) 18%,transparent)}
+
+
+/* replace flat check svg with numbered accent chip */
+.chk svg{display:none}
+.pane .acc-shell .acc-list{grid-template-columns:1fr}
+.pane .acc-progress{margin:0;width:100%}
+.pane .acc-detail-inner{padding-left:0;padding-right:0}
+.pane .acc-detail p{padding-left:1rem;padding-right:1rem;padding-bottom:1rem}
+@media(max-width:980px){.pane,.pane-dv{grid-template-columns:1fr}.pane-visual{max-width:620px;position:static;top:auto}.pane-dv .pane-visual{grid-row:1}.pane-dv .pane-copy{grid-row:2}}
+
+
+.chk code{background:color-mix(in srgb,var(--ac) 12%,transparent); border:1px solid var(--line); color:var(--ac); padding:.06rem .3rem; border-radius:4px; font-size:.82em}
+
+
+
+
+
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1rem}
+
+
+/* bento (2026) — asymmetric layout */
+
+
+.cards.bento{grid-template-columns:repeat(3,1fr); grid-auto-rows:minmax(150px,auto)}
+
+
+.cards.bento .card:nth-child(1){grid-column:span 2; grid-row:span 2; background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 12%,transparent),color-mix(in srgb,var(--glass) 52%,transparent))}
+
+
+.cards.bento .card:nth-child(1):hover{transform:translateY(-4px) scale(1.005)}
+
+
+.cards.bento .card:nth-child(4){grid-column:span 2}
+
+
+.card .card-kick{font-family:var(--font-mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ac); display:block; margin-bottom:.5rem}
+
+
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+
+@media (max-width:860px){.cards.bento{grid-template-columns:repeat(2,1fr)}.cards.bento .card:nth-child(1){grid-column:span 2;grid-row:span 1}.cards.bento .card:nth-child(4){grid-column:span 2}}
+
+
+@media (max-width:560px){.cards.bento{grid-template-columns:1fr}.cards.bento .card{grid-column:1!important;grid-row:1!important}}
+
+
+.card{
+
+
+  background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md);
+
+
+  padding:1.4rem 1.3rem; position:relative; overflow:hidden;
+
+
+  transition:border-color .22s var(--ease), transform .22s var(--ease), background .22s var(--ease);
+
+
+}
+
+
+.card::after{content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,var(--ac),transparent); opacity:0; transition:opacity .22s var(--ease)}
+
+
+.card:hover{transform:translateY(-3px); border-color:color-mix(in srgb,var(--ac) 40%,var(--line)); background:color-mix(in srgb,var(--glass) 72%,transparent)}
+
+
+.card:hover::after{opacity:.75}
+
+
+.card .ico{width:34px; height:34px; border-radius:9px; display:grid; place-items:center; margin-bottom:.95rem; background:color-mix(in srgb,var(--ac) 13%,transparent); color:var(--ac); border:1px solid color-mix(in srgb,var(--ac) 26%,transparent)}
+
+
+.card .ico svg{width:17px; height:17px}
+
+
+.card h3{font-size:1.03rem; margin-bottom:.45rem}
+
+
+.card p{font-size:.885rem; color:var(--tx-2)}
+
+
+.card .tagline{margin-top:.9rem; font-family:var(--font-mono); font-size:.7rem; color:var(--tx-3); padding-top:.75rem; border-top:1px solid var(--line)}
+
+
+
+
+
+/* kb */
+
+
+.qbar{display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.5rem}
+
+
+.chip{
+
+
+  cursor:pointer; font-size:.795rem; font-weight:520; padding:.44rem .78rem; border-radius:var(--r-pill);
+
+
+  background:var(--glass); border:1px solid var(--line); color:var(--tx-2); transition:color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+
+
+}
+
+
+.chip:hover{color:var(--tx); border-color:var(--line-2)}
+
+
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2))); border-color:transparent; color:#04070c}
+
+
+.qgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1rem}
+
+
+.qa{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); padding:1.25rem 1.2rem; transition:border-color .2s var(--ease), background .2s var(--ease)}
+
+
+.qa:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--line)); background:color-mix(in srgb,var(--glass) 74%,transparent)}
+
+
+.qa-h{display:flex; align-items:flex-start; gap:.55rem; margin-bottom:.85rem}
+
+
+.qa-id{font-family:var(--font-mono); font-size:.7rem; color:var(--ac); background:color-mix(in srgb,var(--ac) 12%,transparent); padding:.2rem .44rem; border-radius:5px; flex:none; margin-top:.1rem}
+
+
+.qa-q{font-size:.955rem; font-weight:610; letter-spacing:-.012em; flex:1}
+
+
+.qa-meta{display:flex; flex-wrap:wrap; gap:.34rem; margin-bottom:.85rem}
+
+
+.pill{font-family:var(--font-mono); font-size:.655rem; letter-spacing:.04em; padding:.19rem .46rem; border-radius:4px; border:1px solid var(--line); color:var(--tx-3)}
+
+
+.pill.d-easy{color:var(--ac); border-color:color-mix(in srgb,var(--ac) 34%,transparent); background:color-mix(in srgb,var(--ac) 9%,transparent)}
+
+
+.pill.d-med{color:var(--ac-3); border-color:color-mix(in srgb,var(--ac-3) 34%,transparent); background:color-mix(in srgb,var(--ac-3) 9%,transparent)}
+
+
+.pill.d-hard{color:var(--ac-4); border-color:color-mix(in srgb,var(--ac-4) 34%,transparent); background:color-mix(in srgb,var(--ac-4) 9%,transparent)}
+
+
+.qa-a{font-size:.865rem; color:var(--tx-2)}
+
+
+.qa-a>div{margin-bottom:.6rem}
+
+
+.qa-a .lbl{font-family:var(--font-mono); font-size:.655rem; text-transform:uppercase; letter-spacing:.11em; color:var(--tx-3); display:block; margin-bottom:.16rem}
+
+
+.qa-a .fu{border-left:2px solid var(--ac-2); padding-left:.7rem}
+
+
+.qa-a .rf{border-left:2px solid #e5484d; padding-left:.7rem}
+
+
+.qa-a .fu .lbl{color:var(--ac-2)}
+
+
+.qa-a .rf .lbl{color:#e5484d}
+
+
+.qa-a code{background:color-mix(in srgb,var(--ac) 10%,transparent); border:1px solid var(--line); color:var(--ac); padding:.06rem .3rem; border-radius:4px; font-size:.82em}
+
+
+
+
+
+/* editorial auto-advancing accordion: responsive card grid, one open item per section */
+.acc-shell{display:block;width:100%;contain:layout}
+.acc-shell.no-chevron .acc-trigger{grid-template-columns:2.4rem minmax(0,1fr)}
+.acc-host{margin-top:1.15rem}
+.acc-list{min-width:0;display:grid;grid-template-columns:repeat(auto-fit,var(--grid-auto));gap:var(--card-gap);align-items:start}
+.acc-item{min-width:0;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--glass) 72%,transparent);padding:.15rem 1rem 0;transition:border-color .28s ease,background .28s ease,height .52s cubic-bezier(.22,1,.36,1),min-height .52s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1),box-shadow .52s ease}
+.acc-item.is-active{border-color:color-mix(in srgb,var(--ac) 42%,var(--line));background:color-mix(in srgb,var(--glass) 94%,transparent)}
+.acc-shell:not([data-acc-kind="rtl"]):not([data-acc-kind="dv"]) .acc-item{height:auto;min-height:0;overflow:hidden}
+.acc-shell:not([data-acc-kind="rtl"]):not([data-acc-kind="dv"]) .acc-item.is-active{height:auto;min-height:0}
+.acc-trigger{width:100%;display:grid;grid-template-columns:2.4rem minmax(0,1fr) 1rem;gap:.8rem;align-items:center;text-align:left;background:none;border:0;color:var(--tx);padding:.95rem .1rem;cursor:pointer;font:inherit}
+.acc-num{font:600 .72rem var(--font-mono);color:var(--ac);letter-spacing:.04em;align-self:start;padding-top:.12rem}
+.acc-copy{min-width:0;display:grid;gap:.22rem}
+.acc-title{font-size:clamp(.94rem,1.2vw,1.08rem);font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.acc-summary{font:500 .72rem var(--font-mono);letter-spacing:.015em;color:var(--tx-3);line-height:1.5}
+.acc-chevron{width:14px;height:14px;color:var(--tx-3);transition:transform .24s cubic-bezier(.23,1,.32,1),color .2s ease}
+.acc-item.is-active .acc-chevron{transform:rotate(90deg);color:var(--ac)}
+.acc-trigger:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+.acc-progress{height:2px;width:auto;margin:0;background:var(--line);overflow:hidden;opacity:0;transition:opacity .2s ease}
+.acc-item.is-active .acc-progress{opacity:1}
+.acc-progress i{display:block;width:100%;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:left center}
+.acc-shell.is-running .acc-item.is-active .acc-progress i{animation:accFill var(--acc-duration,6.4s) linear both}
+@keyframes accFill{to{transform:scaleX(1)}}
+.acc-detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.23,1,.32,1),opacity .26s ease}
+.acc-item.is-active .acc-detail{grid-template-rows:1fr;opacity:1}
+.acc-detail-inner{overflow:hidden;width:100%;box-sizing:border-box;padding-left:0;padding-right:0;padding-top:.45rem}
+.acc-detail p{margin:0;padding:.1rem 1rem 1rem;width:100%;box-sizing:border-box;color:var(--tx-2);font-size:.88rem;line-height:1.65;opacity:0;transform:translateY(-5px);transition:opacity .26s ease,transform .3s cubic-bezier(.23,1,.32,1);overflow-wrap:anywhere}
+.acc-shell[data-acc-kind="domains"] .acc-detail-inner{max-height:180px}
+.acc-item.is-active .acc-detail p{opacity:1;transform:translateY(0)}
+.acc-summary:empty{display:none}
+/* Domains/Flow: horizontal glass rail. Active card sits centre; neighbours tilt into depth. */
+.acc-shell .acc-list.acc-rail{
+  position:relative;
+  display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;
+  gap:clamp(.7rem,1.1vw,1.05rem);
+  overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
+  /* Reserve the tallest folded+opened card so horizontal scrolling can't shove page content up/down. */
+  height:var(--rail-height,auto);
+  min-height:var(--rail-height,0px);
+  contain:layout;
+  overscroll-behavior:contain;
+  padding-block:.45rem 1.25rem;
+  margin-block:-.45rem -1.25rem;
+  perspective:1600px;
+  perspective-origin:50% 42%;
+  background:radial-gradient(58% 84% at 50% 46%,color-mix(in srgb,var(--ac) 8%,transparent),transparent 72%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4.5%,#000 95.5%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 4.5%,#000 95.5%,transparent 100%);
+}
+.acc-rail::-webkit-scrollbar{display:none;width:0;height:0}
+.acc-rail::before,.acc-rail::after{
+  content:"";flex:0 0 max(0px,calc(50% - (clamp(258px,26vw,372px) / 2) - clamp(.7rem,1.1vw,1.05rem)));
+  pointer-events:none;
+}
+.acc-rail > .acc-item{
+  position:relative;
+  flex:0 0 clamp(258px,26vw,372px);
+  width:auto;max-width:none;min-width:0;
+  transform-origin:50% 50%;
+  transform:perspective(1500px) translateZ(var(--rail-z,0px)) rotateY(var(--rail-tilt,0deg)) scale(var(--rail-scale,1));
+  opacity:var(--rail-fade,1);
+  backface-visibility:hidden;
+  transition:border-color .32s ease,background .32s ease,box-shadow .5s ease,opacity .45s ease;
+}
+.acc-rail > .acc-item::after{
+  content:"";position:absolute;inset:0 0 auto;height:1px;border-radius:16px 16px 0 0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tx) 22%,transparent),transparent);
+  opacity:.7;
+}
+.acc-rail > .acc-item.is-active{
+  box-shadow:0 26px 58px -40px var(--glow),0 1px 0 0 color-mix(in srgb,var(--ac) 18%,transparent) inset;
+}
+.acc-rail.is-dragging{cursor:grabbing}
+.acc-rail.is-measuring > .acc-item,
+.acc-rail.is-measuring .acc-detail,
+.acc-rail.is-measuring .acc-detail p{transition:none!important}
+/* Fluid card accordion: collapsed cards stay compact; active card grows to its text. */
+.acc-shell[data-acc-kind="domains"] .acc-item{height:auto;min-height:0;overflow:hidden}
+.acc-shell[data-acc-kind="domains"] .acc-detail{
+  transition:grid-template-rows .52s cubic-bezier(.22,1,.36,1),opacity .38s ease;
+}
+.acc-shell[data-acc-kind="domains"] .acc-detail-inner{max-height:none;overflow:hidden}
+.acc-shell[data-acc-kind="domains"] .acc-detail p{
+  transition:opacity .36s ease,transform .52s cubic-bezier(.22,1,.36,1);
+}
+.acc-shell[data-acc-kind="domains"] .acc-trigger{min-height:0;align-content:start;padding:.9rem .1rem}
+.acc-shell[data-acc-kind="domains"] .acc-item.is-active .acc-trigger{min-height:0}
+.acc-shell[data-acc-kind="domains"] .acc-progress{margin-left:0;margin-right:0;width:100%}
+
+@media(max-width:1180px){
+  .acc-rail > .acc-item{flex-basis:clamp(238px,31vw,336px)}
+  .acc-rail::before,.acc-rail::after{flex-basis:max(0px,calc(50% - (clamp(238px,31vw,336px) / 2) - clamp(.7rem,1.1vw,1.05rem)))}
+}
+@media(max-width:760px){
+  .acc-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+  .acc-rail > .acc-item{flex-basis:min(74vw,330px)}
+  .acc-rail::before,.acc-rail::after{flex-basis:max(0px,calc(50% - (min(74vw,330px) / 2) - clamp(.7rem,1.1vw,1.05rem)))}
+}
+@media(max-width:560px){
+  .acc-list{grid-template-columns:1fr;gap:.55rem}
+  .acc-item{padding-inline:.8rem}
+  .acc-trigger{grid-template-columns:2rem minmax(0,1fr) 14px;gap:.55rem;padding:.85rem 0}
+  .acc-summary{font-size:.66rem}.acc-detail-inner{padding-left:0;padding-right:0}.acc-progress{margin-left:0;margin-right:0;width:100%}
+  .acc-rail{gap:.55rem}
+  .acc-rail > .acc-item{flex-basis:min(84vw,340px)}
+  .acc-rail::before,.acc-rail::after{flex-basis:max(0px,calc(50% - (min(84vw,340px) / 2) - .55rem))}
+  .acc-shell[data-acc-kind="domains"] .acc-item,
+  .acc-shell[data-acc-kind="domains"] .acc-item.is-active{height:auto;min-height:0}
+  .acc-shell[data-acc-kind="domains"] .acc-trigger,
+  .acc-shell[data-acc-kind="domains"] .acc-item.is-active .acc-trigger{min-height:0;padding:.85rem 0}
+}
+@media(prefers-reduced-motion:reduce){.acc-progress i{transform:scaleX(1)}.acc-detail,.acc-chevron{transition:none}.acc-detail p{transition:none;transform:none;opacity:1}}
+
+
+
+
+
+/* roadmap */
+
+
+.planbar{
+
+
+  display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin-bottom:1.35rem;
+
+
+  background:var(--glass); border:1px solid var(--line); border-left:3px solid var(--ac-3);
+
+
+  border-radius:var(--r-md); padding:.9rem 1.1rem; font-size:.845rem; color:var(--tx-2);
+
+
+}
+
+
+.planbar b{color:var(--tx)}
+
+
+.tiers{display:grid; gap:.55rem}
+
+
+.tier{
+
+
+  display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:1rem; align-items:center;
+
+
+  background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); padding:.9rem 1.1rem;
+
+
+  transition:border-color .2s var(--ease), background .2s var(--ease);
+
+
+}
+
+
+.tier:hover{border-color:color-mix(in srgb,var(--ac) 34%,var(--line)); background:color-mix(in srgb,var(--glass) 74%,transparent)}
+
+
+.tier .tn{font-family:var(--font-mono); font-size:.72rem; color:var(--ac); font-weight:600}
+
+
+.tier h4{font-size:.94rem; margin-bottom:.24rem}
+
+
+.tier p{font-size:.815rem; color:var(--tx-2)}
+
+
+.tier .cnt{font-family:var(--font-mono); font-size:.72rem; color:var(--tx-3); white-space:nowrap; text-align:right}
+
+
+.tier .cnt b{display:block; color:var(--tx); font-size:.9rem}
+
+
+
+
+
+/* flow accordions use the shared .acc-shell component above */
+
+
+
+
+
+/* toolchain */
+
+
+.tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem}
+
+
+.tool{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); padding:.95rem 1rem}
+
+
+.tool h4{font-size:.79rem; text-transform:uppercase; letter-spacing:.09em; color:var(--tx-3); font-weight:620; margin-bottom:.7rem}
+
+
+.tool li{font-size:.855rem; color:var(--tx-2); padding:.2rem 0; display:flex; gap:.5rem; align-items:baseline}
+
+
+.tool li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--ac); flex:none; transform:translateY(-2px)}
+
+
+
+
+
+/* contact */
+
+
+.cta{
+
+
+  border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(2rem,4.4vw,3.2rem);
+
+
+  background:
+
+
+    radial-gradient(560px 240px at 88% 6%, color-mix(in srgb,var(--ac) 15%,transparent), transparent 66%),
+
+
+    color-mix(in srgb,var(--glass) 58%,transparent);
+
+
+  text-align:center; position:relative; overflow:hidden;
+
+
+}
+
+
+.cta h2{font-size:clamp(1.6rem,3.4vw,2.3rem); margin-bottom:.7rem}
+
+
+.cta p{color:var(--tx-2); max-width:52ch; margin:0 auto}
+
+
+.cta-row{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:1.8rem}
+
+
+.mail{
+
+
+  display:inline-flex; align-items:center; gap:.55rem; margin-top:1.5rem; font-family:var(--font-mono);
+
+
+  font-size:.85rem; color:var(--tx-2); background:var(--glass); border:1px solid var(--line);
+
+
+  padding:.5rem .5rem .5rem .9rem; border-radius:var(--r-pill); transition:border-color .18s var(--ease);
+
+
+}
+
+
+.mail:hover{border-color:var(--ac)}
+
+
+.mail button{
+
+
+  cursor:pointer; background:var(--glass); border:1px solid var(--line); color:var(--tx-2);
+
+
+  border-radius:var(--r-pill); padding:.28rem .6rem; font-size:.7rem; font-weight:600; font-family:var(--font-mono);
+
+
+  transition:color .18s var(--ease), border-color .18s var(--ease);
+
+
+}
+
+
+.mail button:hover{color:var(--ac); border-color:var(--ac)}
+
+
+
+
+
+/* form (inside contact) */
+
+
+.form{display:grid; gap:1.1rem; max-width:620px; margin:1.8rem auto 0}
+
+
+.field{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); padding:1rem 1.1rem}
+
+
+.field label{display:block; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--tx-3); margin-bottom:.4rem}
+
+
+.field input,.field textarea{width:100%; background:transparent; border:0; border-bottom:1px solid var(--line); padding:.6rem .2rem; color:var(--tx); font-family:inherit; font-size:.95rem; outline:none; transition:border-color .18s var(--ease); resize:vertical}
+
+
+.field input:focus,.field textarea:focus{border-bottom-color:var(--ac)}
+
+
+.field textarea{min-height:84px}
+
+
+.field button{
+
+
+  cursor:pointer; background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+
+
+  border:0; color:#04070c; border-radius:var(--r-pill); padding:.7rem 1.5rem; font-weight:620; font-size:.875rem; font-family:inherit; transition:box-shadow .18s var(--ease);
+
+
+  box-shadow:0 8px 22px -14px var(--glow)
+
+
+}
+
+
+.field button:hover{box-shadow:0 12px 30px -14px var(--glow)}
+
+
+
+
+
+/* footer */
+
+
+footer{border-top:1px solid var(--line); padding:1.9rem 0; margin-top:clamp(2.4rem,5vw,4rem)}
+
+
+.foot{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; font-size:.8rem; color:var(--tx-3)}
+
+
+.foot a{color:var(--tx-2); text-decoration:none; transition:color .18s var(--ease)}
+
+
+.foot a:hover{color:var(--ac)}
+
+
+.foot .fl{display:flex; gap:1.1rem; flex-wrap:wrap}
+
+
+.foot .mono{font-family:var(--font-mono); font-size:.72rem}
+
+/* sleek social share row (framer-style glass icons) */
+.soc{display:flex; align-items:center; gap:.55rem}
+.soc a, .soc button{
+  width:38px; height:38px; display:grid; place-items:center; cursor:pointer;
+  background:var(--glass); border:1px solid var(--line); border-radius:999px;
+  color:var(--tx-2); text-decoration:none; position:relative; overflow:hidden;
+  transition:transform .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+}
+.soc a svg, .soc button svg{width:16px; height:16px}
+.soc a:hover, .soc button:hover{
+  transform:translateY(-3px); color:#04070c; border-color:transparent;
+  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+  box-shadow:0 10px 22px -12px var(--glow);
+}
+html[data-theme="light"] .soc a:hover, html[data-theme="light"] .soc button:hover{color:#fff}
+.soc a::after{
+  content:attr(data-label); position:absolute; bottom:calc(100% + 8px); left:50%;
+  transform:translateX(-50%) translateY(4px); padding:.28rem .6rem; white-space:nowrap;
+  font-size:.68rem; font-weight:600; letter-spacing:.03em; color:var(--tx);
+  background:color-mix(in srgb,var(--bg) 92%,transparent); border:1px solid var(--line);
+  border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease);
+}
+.soc a:hover::after{opacity:1; transform:translateX(-50%) translateY(0)}
+.soc .copied{color:var(--ac)}
+
+
+
+
+
+
+
+
+
+  @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.18}}
+
+
+
+
+
+
+
+
+
+
+
+/* 2026 signal-path pipeline (replaces generic waveform) */
+
+
+.pipe{border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:color-mix(in srgb,var(--glass) 52%,transparent); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); box-shadow:0 26px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.10); text-align:left}
+
+
+.pipe-bar{display:flex; align-items:center; gap:.5rem; padding:.62rem .82rem; border-bottom:1px solid var(--line); background:var(--shade)}
+
+
+.pipe-dot{width:8px; height:8px; border-radius:50%; background:var(--ac); box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent); animation:blink 1.4s steps(1,end) infinite}
+
+
+.pipe-ttl{font-family:var(--font-mono); font-size:.685rem; color:var(--tx-3); letter-spacing:.05em; margin-left:.3rem}
+
+
+.pipe-tag{margin-left:auto; font-family:var(--font-mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ac); border:1px solid color-mix(in srgb,var(--ac) 30%,transparent); background:color-mix(in srgb,var(--ac) 10%,transparent); padding:.18rem .5rem; border-radius:var(--r-pill)}
+
+
+.pipe-track{display:flex; align-items:center; gap:.5rem; padding:1.3rem 1.1rem; flex-wrap:wrap}
+
+
+.pipe-node{font-family:var(--font-mono); font-size:.74rem; font-weight:600; color:var(--tx); background:color-mix(in srgb,var(--ac) 12%,transparent); border:1px solid color-mix(in srgb,var(--ac) 30%,transparent); border-radius:var(--r-pill); padding:.42rem .9rem; white-space:nowrap; animation:nodeIn .5s var(--ease) both}
+
+
+.pipe-node:nth-child(odd){animation-delay:.05s}
+
+
+.pipe-link{position:relative; flex:1; min-width:22px; height:2px; background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 50%,transparent),color-mix(in srgb,var(--ac-2) 50%,transparent)); border-radius:2px; overflow:hidden}
+
+
+.pipe-pulse{position:absolute; top:50%; left:0; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:var(--ac); box-shadow:0 0 10px 2px color-mix(in srgb,var(--ac) 60%,transparent); animation:pulseFlow 3s linear infinite; will-change:transform,opacity}
+
+
+@keyframes pulseFlow{0%{transform:translateX(-100%);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(1000%);opacity:0}}
+
+
+@keyframes nodeIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+
+
+.pipe-cap{padding:.68rem .85rem; font-size:.745rem; color:var(--tx-3); border-top:1px solid var(--line); font-family:var(--font-mono); line-height:1.5}
+
+
+.pipe-cap b{color:var(--ac); font-weight:600}
+
+
+@media (max-width:640px){.pipe-track{gap:.35rem;padding:1rem}.pipe-link{min-width:12px}.pipe-node{padding:.36rem .66rem;font-size:.68rem}}
+
+
+@media (prefers-reduced-motion:reduce){.pipe-pulse{display:none}.pipe-dot{animation:none}.pipe-node{animation:none}}
+
+
+
+
+
+/* ---------- reveal ---------- */
+
+
+.rv{opacity:0; transform:translateY(18px); transition:opacity .6s var(--ease), transform .6s var(--ease); will-change:opacity,transform}
+
+
+.rv.in{opacity:1; transform:none}
+
+
+/* scroll progress bar */
+
+
+.progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:70; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,var(--ac),var(--ac-2)); pointer-events:none; will-change:transform}
+
+
+/* per-element kinetic hover for any card-like surface */
+
+
+[data-anim]:not(.in){opacity:0}
+
+
+.glass,.card,.pane,.qa,.dom-i,.tier,.tool,.chip{transition:opacity .55s var(--ease), transform .55s var(--ease), border-color .2s var(--ease), background .2s var(--ease)}
+
+
+@media (max-width:920px){
+
+
+  .hero h1{font-size:clamp(2rem,8vw,3rem)}
+
+
+  .stats{grid-template-columns:repeat(2,1fr); max-width:560px}
+
+
+  .nav-links a:not(.btn):not(.btn-ghost){font-size:clamp(.68rem,.72vw,.78rem);padding-left:clamp(.38rem,.55vw,.58rem);padding-right:clamp(.38rem,.55vw,.58rem)}
+
+
+  .brand small{display:none}
+
+
+}
+
+/* Tamil header: hide section links before action pills collide; never hide Resume/Hire. */
+@media (max-width:760px){
+  html[lang="ta"] .nav-links a[href="#focus"],
+  html[lang="ta"] .nav-links a[href="#flow"],
+  html[lang="ta"] .nav-links a[href="#domains"],
+  html[lang="ta"] .nav-links a[href="#toolchain"]{display:none}
+  html[lang="ta"] .nav-links a.btn-ghost,
+  html[lang="ta"] .nav-links a.btn{
+    font-size:clamp(.68rem,1.9vw,.72rem) !important;
+    padding-left:clamp(.38rem,1.2vw,.58rem) !important;
+    padding-right:clamp(.38rem,1.2vw,.58rem) !important;
+    flex:none !important; min-width:max-content !important;
+  }
+  html[lang="ta"] .lang-btn .lang-cur{display:none}
+}
+
+
+@media (max-width:600px){
+  .hdr .in{padding:0 var(--page-gutter);gap:.25rem}
+  .hdr .brand{display:none}
+  .hdr .nav-links{gap:.2rem;margin-left:0;flex:1;justify-content:flex-end;min-width:0}
+  .hdr .nav-links a.btn,.hdr .nav-links a.btn-ghost,
+  html[lang="ta"] .nav-links a.btn,html[lang="ta"] .nav-links a.btn-ghost{
+    padding-left:.42rem !important;padding-right:.42rem !important;font-size:.66rem !important;gap:.25rem;flex:none;min-width:max-content;white-space:normal;
+  }
+  html[lang="ta"] .nav-links a.btn-ghost svg{width:12px;height:12px}
+  .hdr .lang-btn .lang-cur{display:none}
+  .hdr .lang-btn{padding-left:.34rem;padding-right:.34rem;min-width:32px}
+  html[lang="ta"] .lang-btn{padding-left:.34rem;padding-right:.34rem}
+}
+
+@media (max-width:560px){
+
+
+    html[lang="ta"] .nav-links a.btn-ghost,
+  html[lang="ta"] .nav-links a.btn{display:inline-flex;font-size:.72rem;padding-left:.58rem;padding-right:.58rem}
+  html[lang="ta"] .nav-links a.btn-ghost{font-size:.68rem;gap:.28rem}
+  html[lang="ta"] .nav-links a.btn-ghost svg{width:13px;height:13px}
+  html[lang="ta"] .lang-btn .lang-cur{display:none}
+  html[lang="ta"] .brand{font-size:.82rem;gap:.42rem}
+  html[lang="ta"] .hdr .in{gap:.5rem}
+
+
+  body{font-size:15.5px}
+
+
+  .tier{grid-template-columns:44px minmax(0,1fr); }
+
+
+  .tier .cnt{grid-column:2; text-align:left; margin-top:.3rem}
+
+
+  .foot{justify-content:flex-start}
+
+
+  .orb{width:420px;height:420px}
+
+
+  .orb.b{width:520px;height:520px}
+
+
+}
+
+
+@media print{
+
+
+  nav,.scope,.hero-cta,.cta-row,.mail button,.field button{display:none}
+
+
+  body{background:#fff; color:#000}
+
+
+  .rv{opacity:1; transform:none}
+
+
+}
+
+
+
+
+
+/* ---------- floating cta + scroll hint ---------- */
+
+
+.fab{
+  position:fixed; left:50%; bottom:1.05rem; transform:translateX(-50%); z-index:45;
+  display:flex; gap:.5rem; align-items:center; pointer-events:none;
+  padding:.55rem .8rem;
+  border:1px solid color-mix(in srgb,var(--line) 78%,transparent);
+  border-radius:999px;
+  background:
+    linear-gradient(135deg,color-mix(in srgb,var(--glass) 82%,transparent),color-mix(in srgb,var(--bg-2) 58%,transparent));
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  box-shadow:0 18px 50px -28px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.fab::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    linear-gradient(90deg,transparent 24%,color-mix(in srgb,var(--ac) 13%,transparent) 24%,color-mix(in srgb,var(--ac) 13%,transparent) 25%,transparent 25%,transparent 74%,color-mix(in srgb,var(--ac-2) 8%,transparent) 74%,color-mix(in srgb,var(--ac-2) 8%,transparent) 75%,transparent 75%),
+    linear-gradient(0deg,transparent 45%,color-mix(in srgb,var(--line) 50%,transparent) 45%,color-mix(in srgb,var(--line) 50%,transparent) 55%,transparent 55%);
+  background-size:38px 38px,38px 38px;
+  mask-image:radial-gradient(ellipse at center,#000 18%,rgba(0,0,0,.65) 58%,transparent 76%);
+  opacity:.62;
+}
+
+
+.fab .fab-btn{
+
+
+  pointer-events:auto; cursor:pointer; text-decoration:none; font-size:.82rem; font-weight:600; color:#04070c;
+
+
+  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,var(--ac-2)));
+
+
+  border:0; padding:.6rem 1.15rem; border-radius:var(--r-pill); box-shadow:0 10px 26px -14px var(--glow);
+
+
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+
+
+}
+
+
+.fab .fab-btn:hover{transform:translateY(-2px); box-shadow:0 14px 30px -14px var(--glow)}
+
+
+.fab{transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s}
+
+
+.fab.is-gone{opacity:0; transform:translate(-50%,24px); visibility:hidden}
+
+
+.shhint{
+
+
+  position:fixed; left:1.2rem; bottom:1.2rem; z-index:45; pointer-events:none;
+
+
+  display:flex; align-items:center; gap:.6rem; font-family:var(--font-mono); font-size:.68rem; color:var(--tx-3);
+
+
+  opacity:.8;
+
+
+}
+
+
+.shhint .dot{width:2px; height:22px; border-radius:2px; background:var(--tx-3); animation:sh 1.6s ease-in-out infinite}
+
+
+@keyframes sh{0%,100%{transform:scaleY(.4); opacity:.4}50%{transform:scaleY(1); opacity:1}}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+
+
+
+<header class="hdr" id="hdr">
+
+
+  <div class="in">
+
+
+    <a class="brand" href="#top" data-smooth>
+
+
+      <span class="mark" aria-hidden="true">HR</span>
+
+
+      <span data-cfg="name">Haripriyan R</span>
+
+
+    </a>
+
+
+    <nav class="nav-links" aria-label="Primary">
+
+
+      <a href="#focus" data-smooth>Focus</a>
+
+
+      <a href="#flow" data-smooth>Flow</a>
+
+
+      <a href="#domains" data-smooth>Domains</a>
+
+
+
+
+      <a href="#toolchain" data-smooth>Toolchain</a>
+
+
+      <a class="btn-ghost" href="resume.pdf" download aria-label="Resume (PDF)">Resume
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
+      </a>
+
+
+      <a class="btn" href="#contact" data-smooth>Hire&nbsp;Me</a>
+
+
+      <div class="lang" id="lang">
+        <button class="icon-btn lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+          <span class="lang-cur">English</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" aria-label="Language">
+          <li role="option" data-lang="en" aria-selected="true">English</li>
+          <li role="option" data-lang="ta" aria-selected="false">தமிழ்</li>
+        </ul>
+      </div>
+
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">
+
+
+        <span class="splash" aria-hidden="true"></span>
+
+
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+
+
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+
+
+      </button>
+
+
+    </nav>
+
+
+  </div>
+
+
+</header>
+
+
+
+
+
+<main id="main">
+
+
+
+
+
+<section class="hero" id="top">
+
+
+  <div class="hero-bg" aria-hidden="true">
+
+
+    <span class="orb a"></span>
+
+
+    <span class="orb b"></span>
+
+
+    <span class="stars"></span>
+
+
+  </div>
+
+
+  <div class="wrap hero-in">
+
+
+    <span class="eyebrow">Open to RTL Design & DV roles — 2026</span>
+
+
+    <h1>
+
+
+      <span class="nm" data-cfg="name">Haripriyan R</span>
+
+
+      <span class="rl">ECE student building toward <b>RTL design</b> and <b>design verification</b> at silicon scale.</span>
+
+
+    </h1>
+
+
+    <p class="lede" data-cfg="tagline">I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.</p>
+
+
+    <div class="hero-cta">
+
+
+      <a class="btn btn-p" href="#focus" data-cfg-resume data-smooth>
+
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+
+
+        See what I bring
+
+
+      </a>
+
+
+      <a class="btn" href="mailto:you@example.com" data-cfg-mailto>Email me</a>
+
+
+      <a class="btn" href="#" data-cfg="github" data-ext>
+
+
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+
+
+        GitHub
+
+
+      </a>
+
+
+    </div>
+
+
+    <p class="hero-note" data-cfg="location"></p>
+
+
+
+
+
+    <div class="stats rv">
+
+
+      <div class="stat"><b data-count="10">0</b><span>Technical domains</span></div>
+
+
+      <div class="stat"><b data-count="6">0</b><span>Flow stages, RTL → silicon</span></div>
+
+
+      <div class="stat"><b data-count="30">0</b><span>Tools in the stack</span></div>
+
+
+      <div class="stat"><b data-count="2">0</b><span>Focus areas: RTL + DV</span></div>
+
+
+    </div>
+
+
+
+
+
+  </div>
+
+
+</section>
+
+
+
+
+
+<section class="pad" id="focus">
+
+
+  <div class="wrap acc-wide">
+
+
+    <div class="sec-head rv">
+
+
+      <span class="eyebrow">Why me</span>
+
+
+      <h2 class="sec">Two things I can do on day&nbsp;one</h2>
+
+
+      <p class="lede">Most candidates know one tool. I know the whole path a signal travels — from
+
+
+      RTL to GDSII to board to firmware to the cloud — because I have documented every stage of it,
+
+
+      including the parts that are only asked in senior interviews.</p>
+
+
+    </div>
+
+
+
+
+
+    <div class="split">
+
+
+      <article class="pane pane-rtl glass rv">
+        <div class="pane-copy">
+          <div class="pane-h"><span class="badge">Primary</span><h3>RTL Design</h3></div>
+          <p>Synthesis-aware Verilog and SystemVerilog that survives lint, formal and signoff. I write for the netlist, not just the simulator.</p>
+          <div class="acc-host" id="rtlAccordion"></div>
+        </div>
+        <figure class="pane-visual" aria-hidden="true">
+          <svg viewBox="0 0 540 420" fill="none">
+            <defs>
+              <pattern id="rtl-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="v-grid" fill="none"/></pattern>
+              <linearGradient id="rtl-wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--ac)" stop-opacity=".12"/><stop offset="1" stop-color="var(--ac-2)" stop-opacity=".04"/></linearGradient>
+            </defs>
+            <rect width="540" height="420" rx="18" fill="url(#rtl-grid)"/>
+            <rect x="20" y="20" width="500" height="380" rx="14" fill="url(#rtl-wash)" stroke="var(--line)"/>
+            <text x="44" y="55" class="v-muted">RTL / DATAPATH VIEW</text><text x="472" y="55" class="v-muted" text-anchor="end">01 — 05</text>
+            <path class="v-trace" d="M86 142H168M248 142H292M372 142H454M208 183V229H332V183M126 183V277H184M414 183V277H356"/>
+            <rect class="v-node" x="48" y="111" width="78" height="62" rx="10"/><text x="87" y="138" class="v-label" text-anchor="middle">INPUT</text><text x="87" y="154" class="v-muted" text-anchor="middle">VALID / DATA</text>
+            <rect class="v-node-hot" x="168" y="101" width="80" height="82" rx="12"/><text x="208" y="137" class="v-label" text-anchor="middle">FSM</text><text x="208" y="154" class="v-muted" text-anchor="middle">CONTROL</text>
+            <rect class="v-node-hot" x="292" y="101" width="80" height="82" rx="12"/><text x="332" y="137" class="v-label" text-anchor="middle">ALU</text><text x="332" y="154" class="v-muted" text-anchor="middle">PIPELINE</text>
+            <rect class="v-node" x="414" y="111" width="78" height="62" rx="10"/><text x="453" y="138" class="v-label" text-anchor="middle">OUTPUT</text><text x="453" y="154" class="v-muted" text-anchor="middle">READY / DATA</text>
+            <rect class="v-node" x="176" y="253" width="112" height="54" rx="10"/><text x="232" y="277" class="v-label" text-anchor="middle">REGISTERS</text><text x="232" y="291" class="v-muted" text-anchor="middle">CLOCKED STATE</text>
+            <rect class="v-node" x="300" y="253" width="112" height="54" rx="10"/><text x="356" y="277" class="v-label" text-anchor="middle">RAM / FIFO</text><text x="356" y="291" class="v-muted" text-anchor="middle">INFERRED MEMORY</text>
+            <path class="v-wave" d="M48 344h26v-14h28v14h28v-14h28v14h42"/><path class="v-wave-alt" d="M48 366h40v-10h30v10h36v-10h28v10h58"/>
+            <text x="48" y="387" class="v-muted">CLK</text><text x="98" y="387" class="v-muted">EN</text><text x="146" y="387" class="v-muted">VALID</text>
+          </svg>
+        </figure>
+      </article>
+
+
+
+
+
+      <article class="pane pane-dv glass rv">
+        <figure class="pane-visual" aria-hidden="true">
+          <svg viewBox="0 0 540 420" fill="none">
+            <defs>
+              <pattern id="dv-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="v-grid" fill="none"/></pattern>
+              <linearGradient id="dv-wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--ac-2)" stop-opacity=".11"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".05"/></linearGradient>
+            </defs>
+            <rect width="540" height="420" rx="18" fill="url(#dv-grid)"/>
+            <rect x="20" y="20" width="500" height="380" rx="14" fill="url(#dv-wash)" stroke="var(--line)"/>
+            <text x="44" y="55" class="v-muted">VERIFICATION / TRACE</text><text x="472" y="55" class="v-muted" text-anchor="end">UVM · SVA</text>
+            <path d="M116 112v154M238 112v154M360 112v154M482 112v154" class="v-grid"/>
+            <text x="46" y="132" class="v-label">CLK</text><text x="46" y="170" class="v-label">REQ</text><text x="46" y="208" class="v-label">ACK</text><text x="46" y="246" class="v-label">COV</text>
+            <path class="v-wave" d="M116 132h22v-18h24v18h24v-18h24v18h28v-18h24v18h24v-18h24v18h28v-18h24v18h24v-18h24v18h28"/>
+            <path class="v-wave-alt" d="M116 170h54v-18h36v18h98v-18h36v18h142"/>
+            <path class="v-trace" d="M116 208h103v-18h36v18h123v-18h36v18h68"/>
+            <rect class="v-node" x="116" y="226" width="366" height="38" rx="8"/><rect x="124" y="234" width="70" height="22" rx="5" fill="var(--ac)" opacity=".8"/><rect x="200" y="234" width="108" height="22" rx="5" fill="var(--ac-2)" opacity=".76"/><rect x="314" y="234" width="72" height="22" rx="5" fill="var(--ac-3)" opacity=".74"/><rect x="392" y="234" width="82" height="22" rx="5" class="v-node-hot"/>
+            <text x="44" y="308" class="v-muted">CHECKED</text><rect class="v-ok" x="116" y="287" width="366" height="50" rx="9"/><path d="m136 312 7 7 13-15" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="316" class="v-label">ASSERTIONS PASS · COVERAGE REVIEWED</text>
+            <text x="44" y="370" class="v-muted">SEED 0421</text><text x="472" y="370" class="v-muted" text-anchor="end">REPRODUCIBLE RUN</text>
+          </svg>
+        </figure>
+        <div class="pane-copy">
+          <div class="pane-h"><span class="badge">Primary</span><h3>Design Verification</h3></div>
+          <p>Verification as an engineering discipline with coverage evidence — not a testbench that only proves the happy path works once.</p>
+          <div class="acc-host" id="dvAccordion"></div>
+        </div>
+      </article>
+
+
+    </div>
+
+
+
+
+
+    <div class="cards bento" style="margin-top:1.1rem">
+
+
+      <article class="card rv">
+
+
+        <span class="card-kick">Differentiator · 01</span>
+
+
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 8 11l4 3.6 8.5-9.6"/><path d="M15 5h6v6"/></svg></div>
+
+
+        <h3>I debug, I don't guess</h3>
+
+
+        <p>Every design I write is built to produce a measurement: a simulation log, a coverage report, an STA path, a spectrum, an equivalence proof. I would rather hand you one result that explains the bug than ten bugs I never found. In 2026, "it ran" isn't evidence — reproducible, re-checkable evidence is.</p>
+
+
+        <div class="tagline">evidence over adjectives</div>
+
+
+      </article>
+
+
+      <article class="card rv">
+
+
+        <span class="card-kick">02 · Knowledge</span>
+
+
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg></div>
+
+
+        <h3>I already know your interview</h3>
+
+
+        <p>I prepare with intent: every hard question I work is tagged with the companies known to ask it — Intel, AMD/Xilinx, NVIDIA, Qualcomm, ARM, TI, Google, Broadcom. When I prepare, I prepare for your loop, not a generic one.</p>
+
+
+        <div class="tagline">company-tagged prep</div>
+
+
+      </article>
+
+
+      <article class="card rv">
+
+
+        <span class="card-kick">03 · Delivery</span>
+
+
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v5.3l3.4 2"/></svg></div>
+
+
+        <h3>I finish things</h3>
+
+
+        <p>I work in dependency order — each stage unlocks the next, nothing skipped. And I will show you exactly where a project stands rather than imply it is finished. Progress you can verify beats progress you have to trust.</p>
+
+
+        <div class="tagline">honest about status</div>
+
+
+      </article>
+
+
+      <article class="card rv">
+
+
+        <span class="card-kick">04 · Docs</span>
+
+
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+
+
+        <h3>I write it down</h3>
+
+
+        <p>Design notes, test plans and result reports live next to the code — version-controlled and checked after every edit. Documentation is part of the deliverable, not an afterthought.</p>
+
+
+        <div class="tagline">docs live with the code</div>
+
+
+      </article>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+
+
+
+<section class="pad" id="domains">
+
+
+    <div class="wrap acc-wide">
+
+
+    <div class="sec-head rv">
+
+
+      <span class="eyebrow">Coverage</span>
+
+
+      <h2 class="sec">Ten domains, not one</h2>
+
+
+      <p class="lede">A hardware role touches more than the job description. This is the full map
+
+
+      of what I work across — the breadth I keep ready behind the two things I do best.</p>
+
+
+    </div>
+
+
+    <div class="acc rv" id="domlist"></div>
+
+
+  </div>
+
+
+</section>
+
+
+
+
+
+<section class="pad" id="flow">
+
+
+  <div class="wrap acc-wide">
+
+
+    <div class="sec-head rv">
+
+
+      <span class="eyebrow">End to end</span>
+
+
+      <h2 class="sec">The path a signal actually takes</h2>
+
+
+      <p class="lede">I can hold the whole flow in my head, so when a problem shows up at a
+
+
+      handoff I can reason backwards to the stage that caused it instead of guessing at the symptom.</p>
+
+
+    </div>
+
+
+    <div class="rv" id="flowAccordion" data-accordion="flow"></div>
+
+
+  </div>
+
+
+</section>
+
+
+
+
+
+<section class="pad" id="toolchain" style="background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg-2) 70%,transparent),transparent); border-block:1px solid var(--line)">
+
+
+  <div class="wrap">
+
+
+    <div class="sec-head rv">
+
+
+      <span class="eyebrow">Toolchain</span>
+
+
+      <h2 class="sec">Tools I reach for</h2>
+
+
+      <p class="lede">Listed by the stage they belong to, because knowing which tool owns which
+
+
+      decision is half the job.</p>
+
+
+    </div>
+
+
+    <div class="tools rv">
+
+
+      <div class="tool"><h4>HDL &amp; Simulation</h4><ul><li>Verilog / SystemVerilog</li><li>VCS, Questa, ModelSim</li><li>Verilator, Icarus</li><li>Python (stimulus, parsers)</li><li>Cocotb</li></ul></div>
+
+
+      <div class="tool"><h4>Verification</h4><ul><li>UVM 1.2 / 1800.2</li><li>SVA + PSL</li><li>RAL &amp; TLM models</li><li>Formal (SymbiYosys, Jasper)</li><li>Coverage closure reports</li></ul></div>
+
+
+      <div class="tool"><h4>FPGA</h4><ul><li>AMD Vivado / Vitis</li><li>Intel Quartus</li><li>Timing &amp; utilisation reports</li><li>On-board debug (ILA/VIO)</li><li>OpenLane / Sky130</li></ul></div>
+
+
+      <div class="tool"><h4>ASIC Front &amp; Back End</h4><ul><li>Synopsys DC / ICC2</li><li>PrimeTime STA</li><li>Cadence Innovus, Genus</li><li>Calibre DRC / LVS / PEX</li><li>DFT: SpyGlass, TetraMAX</li></ul></div>
+
+
+      <div class="tool"><h4>Analog &amp; PCB</h4><ul><li>Cadence Virtuoso</li><li>LTspice / NGSpice</li><li>KiCad 8</li><li>Ansys HFSS / Q3D</li><li>NanoVNA + SatNPN</li></ul></div>
+
+
+      <div class="tool"><h4>Software &amp; Systems</h4><ul><li>C, C++17, Rust basics</li><li>FreeRTOS, Zephyr</li><li>Yocto + Linux drivers</li><li>CMake, Jenkins, Git</li><li>GNU Radio, MATLAB</li></ul></div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+
+
+
+<section class="pad" id="contact">
+
+
+  <div class="wrap">
+
+
+    <div class="cta glass rv">
+
+
+      <span class="eyebrow">Let's talk</span>
+
+
+      <h2 class="sec" style="margin-top:1rem">Looking for an RTL design or DV intern?</h2>
+
+
+      <p>I am looking for a team where I can be useful early and keep climbing. If you have an opening
+
+
+      for an RTL design, design verification, or SoC integration role, I would like to hear about it —
+
+
+      and I am happy to walk you through my designs, testbenches and results first.</p>
+
+
+      <div class="cta-row">
+
+
+        <a class="btn btn-p" href="mailto:you@example.com" data-cfg-mailto>
+
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
+
+
+          Send me an email
+
+
+        </a>
+
+
+        <a class="btn" href="#" data-cfg="linkedin" data-ext>
+
+
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/></svg>
+
+
+          LinkedIn
+
+
+        </a>
+
+
+        <a class="btn" href="#" data-cfg="github" data-ext>
+
+
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+
+
+          GitHub
+
+
+        </a>
+
+
+      </div>
+
+
+      <div class="mail">
+
+
+        <span data-cfg="email"></span>
+
+
+        <button type="button" id="copymail" aria-label="Copy email address to clipboard">Copy</button>
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+</main>
+
+
+
+
+
+<footer>
+
+
+  <div class="wrap foot">
+
+
+    <span class="mono" data-cfg="name">Haripriyan R</span>
+
+
+    <span class="fl">
+
+
+      <a href="#focus" data-smooth>Focus</a>
+
+
+      <a href="#domains" data-smooth>Domains</a>
+
+
+      <a href="#contact" data-smooth>Contact</a>
+
+
+    </span>
+
+
+    <span class="soc" aria-label="Share">
+      <a href="https://twitter.com/intent/tweet?text=Haripriyan%20R%20—%20RTL%20to%20silicon&url=https://haripriyanr.github.io" target="_blank" rel="noopener" data-label="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.3L1.5 2H8l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://haripriyanr.github.io" target="_blank" rel="noopener" data-label="Share on LinkedIn" aria-label="Share on LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.4 8.2h4.2V24H.4V8.2Zm7.1 0h4v2.2h.06c.56-1.06 1.94-2.2 4-2.2 4.27 0 5.06 2.8 5.06 6.45V24h-4.2v-7.7c0-1.84-.03-4.2-2.56-4.2-2.57 0-2.96 2-2.96 4.07V24H7.5V8.2Z"/></svg>
+      </a>
+      <a href="https://wa.me/?text=Haripriyan%20R%20—%20RTL%20to%20silicon" target="_blank" rel="noopener" data-label="Share on WhatsApp" aria-label="Share on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.8 3 .7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+      </a>
+      <a href="mailto:?subject=Haripriyan%20R&body=RTL%20to%20silicon%20—%20https://haripriyanr.github.io" data-label="Share via email" aria-label="Share via email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+      </a>
+      <button type="button" id="copyLink" data-label="Copy link" aria-label="Copy link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4.4l3-3A4.5 4.5 0 0 0 13 4.6l-1.7 1.7"/><path d="M14 11a4.5 4.5 0 0 0-6.4-.4l-3 3A4.5 4.5 0 0 0 11 19.4l1.7-1.7"/></svg>
+      </button>
+    </span>
+
+
+    <span class="mono">RTL to silicon · 10 domains · evidence first</span>
+
+
+  </div>
+
+
+</footer>
+
+
+
+
+
+<div class="fab" aria-hidden="false">
+
+
+  <a class="fab-btn" href="#contact" data-smooth>Let's talk</a>
+
+
+</div>
+
+
+
+
+
+<div class="shhint" aria-hidden="true"><span class="dot"></span><span>scroll</span></div>
+
+<div class="scr" id="scr" data-no-i18n aria-hidden="false" aria-label="Sections"></div>
+
+
+
+
+
+<script>
+
+
+const CONFIG = {
+
+
+  name: "Haripriyan R",
+
+
+  tagline: "I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.",
+
+
+  email: "haripriyanr@outlook.com",
+
+
+  github: "https://github.com/haripriyanr",
+
+
+  linkedin: "https://www.linkedin.com/in/haripriyanr",
+
+
+  location: "Open to onsite or hybrid — India / Chennai · though I can work in Bengaluru if needed · available for 2026 internships",
+
+
+  resumeUrl: ""
+
+
+};
+
+
+
+
+
+const DOMAINS = [
+  { n: "Domain 01", t: "Digital Logic + RTL Verilog", r: "RTL fundamentals" },
+  { n: "Domain 02", t: "SystemVerilog + UVM Verification", r: "UVM · SVA · coverage" },
+  { n: "Domain 03", t: "VLSI Backend, STA, DFT, Low Power", r: "STA · DFT · low power" },
+  { n: "Domain 04", t: "Analog, Mixed-Signal, IC Layout", r: "Analog · custom layout" },
+  { n: "Domain 05", t: "PCB, SI / PI, EMI-EMC", r: "SI/PI · EMC" },
+  { n: "Domain 06", t: "Embedded C, ARM, Bare-Metal Drivers", r: "Bare-metal · drivers" },
+  { n: "Domain 07", t: "C++, RTOS, Embedded Linux + Yocto", r: "RTOS · Linux · Yocto" },
+  { n: "Domain 08", t: "DSP, Communications, SDR", r: "DSP · SDR" },
+  { n: "Domain 09", t: "RF, Antenna, Ansys HFSS", r: "RF · antenna · HFSS" },
+  { n: "Domain 10", t: "Protocols + Clock Domain Crossing", r: "Protocols · CDC" }
+];
+
+
+(function applyConfig(){
+
+
+  const set = (k, v) => document.querySelectorAll('[data-cfg="' + k + '"]').forEach(el => {
+
+
+    if (el.hasAttribute("href")) el.setAttribute("href", v);
+
+
+    else el.textContent = v;
+
+
+  });
+
+
+  set("name", CONFIG.name);
+
+
+  set("tagline", CONFIG.tagline);
+
+
+  set("location", CONFIG.location);
+
+
+  set("email", CONFIG.email);
+
+
+  set("github", CONFIG.github);
+
+
+  set("linkedin", CONFIG.linkedin);
+
+
+  document.querySelectorAll("[data-cfg-mailto]").forEach(a => {
+
+
+    a.setAttribute("href", "mailto:" + CONFIG.email);
+
+
+  });
+
+
+  const copy = document.getElementById("copymail");
+
+
+  if (copy) copy.dataset.mail = CONFIG.email;
+
+
+  if (CONFIG.resumeUrl) {
+
+
+    const r = document.querySelector("[data-cfg-resume]");
+
+
+    if (r) r.setAttribute("href", CONFIG.resumeUrl);
+
+
+  }
+
+
+  document.querySelectorAll("[data-ext]").forEach(a => {
+
+
+    a.setAttribute("target", "_blank");
+
+
+    a.setAttribute("rel", "noopener noreferrer");
+
+
+  });
+
+
+  document.title = CONFIG.name + " — RTL Design & Design Verification";
+
+
+})();
+
+
+
+
+
+const DOMAIN_DETAILS = [
+  "Synthesis-aware Verilog and SystemVerilog: FSMs, pipelines, counters and datapaths written to avoid latches and simulation/synthesis mismatches.",
+  "UVM agents and scoreboards, useful SVA properties, register models and coverage closure that proves more than the happy path.",
+  "Timing constraints, synthesis, floorplanning, CTS, routing and signoff checks across STA, DFT, equivalence and physical verification.",
+  "Op-amp and mixed-signal fundamentals, ADC/DAC and PLL concepts, custom layout and simulation-driven checks.",
+  "PCB schematic and layout with SI/PI, EMI/EMC and DFM considered from the first placement decisions.",
+  "C/C++ on ARM, peripheral drivers, board bring-up and a progression from bare-metal code to RTOS tasks.",
+  "Modern C++, RTOS synchronization and embedded Linux drivers, with build and test workflows kept reproducible.",
+  "Sampling, modulation and digital filters, with practical SDR experiments using GNU Radio and RTL-SDR.",
+  "Transmission lines, S-parameters, antenna fundamentals and matching networks, explored with RF simulation tools.",
+  "Reliable interfaces across clock domains: synchronizers, handshakes, FIFO pointers and protocol-level verification."
+];
+
+const FLOW_STAGES = [
+  { t:"Spec to architecture", r:"SPEC · ARCHITECTURE", d:"Datapath width, pipeline depth, throughput targets, and which decisions are cheap now versus expensive later." },
+  { t:"RTL + functional verification", r:"RTL · UVM · SVA", d:"Verilog/SV written for synthesis, then proven in simulation with self-checking testbenches, SVA, UVM and coverage closure — before a single netlist exists." },
+  { t:"Synthesis + DFT insertion", r:"SYNTHESIS · DFT", d:"Constraints and environment set properly, compile strategy chosen, then scan chains, ATPG patterns and fault coverage measured." },
+  { t:"Floorplan, CTS, P&R", r:"FLOORPLAN · CTS · P&R", d:"Power plan and well taps, placement, clock tree synthesis with useful skew, detailed routing, then SPEF extraction." },
+  { t:"Signoff STA + LEC", r:"SIGNOFF · STA · LEC", d:"Multi-corner setup and hold analysis, OCV/AOCV/POCV derates, IR drop and EM, equivalence checking, DRC and LVS — to GDSII." },
+  { t:"Board + firmware + cloud", r:"BOARD · FIRMWARE · LINUX", d:"Schematic, stackup, SI/PI and DFM, bring-up, bare-metal and RTOS firmware, CI, and the Yocto image that ships it." }
+];
+
+const RTL_FEATURES = [
+  { t:"Clean, portable RTL", r:"", d:"FSMs, pipelines, counters, arbiters, dual-port RAM, with no accidental latches and no sim/synth mismatch." },
+  { t:"Timing literacy", r:"", d:"Setup/hold slack equations, recovery/removal, fanout fixes, and why a hold violation is never fixed with a slower clock." },
+  { t:"Constraints", r:"", d:"SDC from scratch: create_clock, set_input_delay, generated clocks, false paths, set_clock_gating_check." },
+  { t:"Clock gating strategy per target", r:"", d:"CE-pin FDCE on FPGA fabric, ICG cells in ASIC, and the STA check that proves it." },
+  { t:"CDC by construction", r:"", d:"2-FF synchronisers, Gray-coded pointers, toggle pulses, handshake vs. bundled-data choices, MTBF budgeting." }
+];
+
+const DV_FEATURES = [
+  { t:"UVM from scratch", r:"", d:"Agents, drivers, monitors, sequencers, scoreboards, config objects, phase-based sequencing, factory patterns." },
+  { t:"SVA that catches real bugs", r:"", d:"Example: req |-> ##[1:3] ack — a timed, overlapping implication property, paired with assertions in regression, coverage and failure logs." },
+  { t:"RAL + register abstraction", r:"", d:"Modelling a register block, auto-generating the bus adapter, then checking hardware against the model." },
+  { t:"Coverage closure", r:"", d:"Functional, structural, code and assertion coverage; knowing which bins are unreachable and proving why." },
+  { t:"Formal + scoreboard thinking", r:"", d:"Proof on a FIFO and an arbiter, plus TLM reference models and end-to-end checking." }
+];
+
+(function buildAccordions(){
+
+  /* Horizontal rail: tilt cards by distance from centre so the ends recede into the page. */
+  const railCards = list => [...list.querySelectorAll(":scope > .acc-item")];
+  const railTarget = (list, item) => Math.max(0, Math.min(list.scrollWidth - list.clientWidth, item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2));
+  const railPaint = list => {
+    if (!list || !list.classList.contains("acc-rail")) return;
+    const half = list.clientWidth / 2;
+    if (!half) return;
+    const centre = list.scrollLeft + half;
+    const cards = railCards(list);
+    let near = 0, nearD = Infinity;
+    const gaps = cards.map((card, i) => {
+      const d = card.offsetLeft + card.offsetWidth / 2 - centre;
+      if (Math.abs(d) < nearD) { nearD = Math.abs(d); near = i; }
+      return d;
+    });
+    cards.forEach((card, i) => {
+      const d = Math.max(-1, Math.min(1, gaps[i] / half));
+      const ad = Math.abs(d);
+      const step = Math.abs(i - near);
+      card.style.setProperty("--rail-tilt", (d * 17).toFixed(2) + "deg");
+      card.style.setProperty("--rail-scale", (1 - ad * 0.09).toFixed(3));
+      card.style.setProperty("--rail-z", (-ad * 110).toFixed(1) + "px");
+      card.style.setProperty("--rail-fade", step === 0 ? "1" : step === 1 ? ".6" : ".26");
+    });
+  };
+  /* Lock the rail's vertical height to the tallest possible card: horizontal scrolling must not push page content down. */
+  const railReserve = list => {
+    if (!list || !list.classList.contains("acc-rail")) return;
+    const real = railCards(list).filter(card => card.dataset.clone !== "1");
+    if (!real.length) return;
+    const active = real.map(card => card.classList.contains("is-active"));
+    let maxCard = 0;
+    list.classList.add("is-measuring");
+    try {
+      for (const card of real) card.classList.remove("is-active");
+      void list.offsetHeight;
+      for (const card of real) maxCard = Math.max(maxCard, card.offsetHeight, card.scrollHeight);
+      for (const card of real) {
+        card.classList.add("is-active");
+        void card.offsetHeight;
+        maxCard = Math.max(maxCard, card.offsetHeight, card.scrollHeight);
+        card.classList.remove("is-active");
+      }
+    } finally {
+      real.forEach((card, i) => card.classList.toggle("is-active", active[i]));
+      list.classList.remove("is-measuring");
+    }
+    const style = getComputedStyle(list);
+    const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+    const border = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    const height = Math.ceil(maxCard + pad + border);
+    list.style.setProperty("--rail-height", height + "px");
+    railPaint(list);
+  };
+  const railCentre = (shell, item, smooth = true) => {
+    const list = shell && shell.querySelector(".acc-rail");
+    if (!list || !item) return;
+    const target = railTarget(list, item);
+    if (Math.abs(list.scrollLeft - target) > 2) {
+      list.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" });
+    }
+    railPaint(list);
+  };
+  /* Duplicate the set on both sides: left of 01 is 10, right of 10 is 01. */
+  const cloneRail = list => {
+    if (!list || list.dataset.looped === "1") return;
+    const cards = railCards(list);
+    if (cards.length < 2) return;
+    list.dataset.looped = "1";
+    const copySet = () => cards.map(card => {
+      const copy = card.cloneNode(true);
+      copy.dataset.clone = "1";
+      copy.classList.remove("is-active");
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      copy.querySelectorAll("[aria-controls],[aria-labelledby]").forEach(node => {
+        node.removeAttribute("aria-controls");
+        node.removeAttribute("aria-labelledby");
+      });
+      copy.querySelectorAll(".acc-trigger").forEach(btn => btn.setAttribute("tabindex", "-1"));
+      copy.querySelectorAll(".acc-detail").forEach(detail => { detail.inert = true; });
+      return copy;
+    });
+    const head = copySet();
+    const tail = copySet();
+    head.forEach(node => list.insertBefore(node, cards[0]));
+    tail.forEach(node => list.appendChild(node));
+  };
+  const bindRail = (list, onPick) => {
+    if (!list || list.dataset.railBound === "1") return;
+    list.dataset.railBound = "1";
+    let frame = 0, idle = 0;
+    /* Scrolling folds/unfolds whatever card is nearest the centre, then re-centres it. */
+    const settle = () => {
+      if (list.classList.contains("is-dragging")) return;
+      const cards = railCards(list);
+      if (!cards.length) return;
+      const mid = list.scrollLeft + list.clientWidth / 2;
+      let best = null, bestD = Infinity;
+      for (const card of cards) {
+        const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+        if (d < bestD) { bestD = d; best = card; }
+      }
+      if (!best) return;
+      if (best.dataset.clone === "1") {
+        const real = cards.find(card => card.dataset.clone !== "1" && card.dataset.index === best.dataset.index);
+        if (real) {
+          list.scrollLeft = railTarget(list, real);
+          best = real;
+        }
+      }
+      if (onPick) onPick(best);
+      else railCentre(list.closest(".acc-shell"), best);
+    };
+    list._railSettle = settle;
+    list.addEventListener("scroll", () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; railPaint(list); });
+      clearTimeout(idle);
+      idle = setTimeout(settle, 170);
+    }, { passive: true });
+
+    let down = null, moved = false, suppressUntil = 0;
+    list.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+      down = { x: e.clientX, left: list.scrollLeft, id: e.pointerId };
+      moved = false;
+    });
+    list.addEventListener("pointermove", e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) < 7) return;
+      if (!moved) {
+        moved = true;
+        list.classList.add("is-dragging");
+        try { list.setPointerCapture(down.id); } catch {}
+      }
+      list.scrollLeft = down.left - dx;
+    });
+    const release = () => {
+      if (!down) return;
+      down = null;
+      if (!moved) return;
+      moved = false;
+      suppressUntil = performance.now() + 400;
+      list.classList.remove("is-dragging");
+      settle();
+    };
+    list.addEventListener("pointerup", release);
+    list.addEventListener("pointercancel", release);
+    list.addEventListener("pointerleave", release);
+    list.addEventListener("click", e => {
+      if (performance.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    list.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const cards = railCards(list);
+      const current = cards.indexOf(document.activeElement.closest(".acc-item"));
+      if (current < 0) return;
+      const next = cards[current + (e.key === "ArrowRight" ? 1 : -1)];
+      if (!next) return;
+      e.preventDefault();
+      next.querySelector(".acc-trigger").focus();
+      if (onPick) onPick(next);
+      else railCentre(list.closest(".acc-shell"), next);
+    });
+  };
+  const render = (items, kind, noChevron = false, scrollOnLoop = false) => `<div class="acc-shell${noChevron ? " no-chevron" : ""}" data-acc-kind="${kind}" data-scroll-on-loop="${scrollOnLoop}">
+    <div class="acc-list${kind === "domains" || kind === "flow" ? " acc-rail" : ""}" role="list">${items.map((item, i) => `<article class="acc-item${i === 0 ? " is-active" : ""}" data-index="${i}" role="listitem">
+      <button class="acc-trigger" id="${kind}-trigger-${i}" type="button" aria-expanded="${i === 0}" aria-controls="${kind}-detail-${i}">
+        <span class="acc-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="acc-copy"><span class="acc-title">${item.t}</span><span class="acc-summary">${item.r}</span></span>
+        ${noChevron ? "" : '<svg class="acc-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+      </button>
+      <div class="acc-progress" aria-hidden="true"><i></i></div>
+      <div class="acc-detail" id="${kind}-detail-${i}" role="region" aria-labelledby="${kind}-trigger-${i}" aria-hidden="${i !== 0}"><div class="acc-detail-inner"><p>${item.d}</p></div></div>
+    </article>`).join("")}</div></div>`;
+
+  const domains = DOMAINS.map((d, i) => ({ ...d, d: DOMAIN_DETAILS[i] }));
+  const flow = FLOW_STAGES;
+  document.getElementById("domlist").innerHTML = render(domains, "domains", true, true);
+  document.getElementById("flowAccordion").innerHTML = render(flow, "flow", true, true);
+  document.getElementById("rtlAccordion").innerHTML = render(RTL_FEATURES, "rtl", true);
+  document.getElementById("dvAccordion").innerHTML = render(DV_FEATURES, "dv", true);
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = 6400;
+  document.querySelectorAll(".acc-shell").forEach(shell => {
+    shell.style.setProperty("--acc-duration", duration + "ms");
+    const items = [...shell.querySelectorAll(".acc-item:not([data-clone])")].sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
+    let active = 0, timer = 0, inView = false, cursor = null, normaliseTimer = 0;
+
+    const railList = shell.querySelector(".acc-rail");
+    let settleRail = null;
+    if (railList) {
+      cloneRail(railList);
+      bindRail(railList, card => paint(Number(card.dataset.index), card));
+      settleRail = railList._railSettle;
+    }
+
+    const paint = (next, physical = null, restart = true) => {
+      active = ((next % items.length) + items.length) % items.length;
+      const rail = shell.querySelector(".acc-rail");
+      for (const card of shell.querySelectorAll(".acc-item")) {
+        const selected = Number(card.dataset.index) === active;
+        card.classList.toggle("is-active", selected);
+        if (card.dataset.clone === "1") continue;
+        const trigger = card.querySelector(".acc-trigger");
+        const detail = card.querySelector(".acc-detail");
+        trigger.setAttribute("aria-expanded", String(selected));
+        detail.setAttribute("aria-hidden", String(!selected));
+        detail.inert = !selected;
+      }
+      cursor = physical || (rail ? items[active] : null);
+      if (rail) {
+        railReserve(rail);
+        railCentre(shell, cursor, !reduce && restart);
+        clearTimeout(normaliseTimer);
+        if (cursor && cursor.dataset.clone === "1" && settleRail) {
+          normaliseTimer = setTimeout(settleRail, reduce ? 80 : 800);
+        }
+      }
+      if (restart && inView && !reduce) schedule();
+    };
+
+    const advance = () => {
+      if (!railList) { paint(active + 1); return; }
+      let next = cursor ? cursor.nextElementSibling : null;
+      while (next && !next.classList.contains("acc-item")) next = next.nextElementSibling;
+      if (!next) next = railCards(railList)[0];
+      if (!next) { paint(active + 1); return; }
+      paint(Number(next.dataset.index), next);
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const progress = items[active].querySelector(".acc-progress i");
+      progress.style.animation = "none";
+      void progress.offsetWidth;
+      progress.style.animation = "";
+      timer = setTimeout(advance, duration);
+    };
+
+    shell.addEventListener("click", e => {
+      const trigger = e.target.closest(".acc-trigger");
+      if (!trigger) return;
+      const card = trigger.closest(".acc-item");
+      if (!card) return;
+      paint(Number(card.dataset.index), card);
+    });
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .18 && document.visibilityState === "visible";
+      shell.classList.toggle("is-running", inView && !reduce);
+      if (inView && !reduce) schedule();
+      else clearTimeout(timer);
+    }, { threshold: [.18, .35] });
+    observer.observe(shell);
+    document.addEventListener("visibilitychange", () => {
+      inView = !document.hidden && shell.getBoundingClientRect().bottom > 0 && shell.getBoundingClientRect().top < innerHeight;
+      shell.classList.toggle("is-running", inView && !reduce);
+      if (inView && !reduce) schedule(); else clearTimeout(timer);
+    });
+    if (railList) {
+      let resizeFrame = 0;
+      addEventListener("resize", () => {
+        if (resizeFrame) return;
+        resizeFrame = requestAnimationFrame(() => {
+          resizeFrame = 0;
+          railReserve(railList);
+          railCentre(shell, cursor || items[active], false);
+        });
+      });
+    }
+    paint(0, null, false);
+  });
+})();
+
+
+
+
+
+(function theme(){
+
+
+  const root = document.documentElement;
+
+
+  const store = {
+
+
+    get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+
+
+    set(k, v){ try { localStorage.setItem(k, v); } catch {} }
+
+
+  };
+
+
+  const btn = document.getElementById("theme");
+
+
+  const saved = store.get("hr-theme");
+
+
+  if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+
+
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) root.setAttribute("data-theme", "light");
+
+
+  btn.addEventListener("click", () => {
+
+
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+
+
+    root.setAttribute("data-theme", next);
+
+
+    store.set("hr-theme", next);
+
+
+    // splash micro-interaction
+    btn.classList.remove("splashing");
+    void btn.offsetWidth; // reflow to restart animation
+    btn.classList.add("splashing");
+
+
+    setTimeout(() => btn.classList.remove("splashing"), 560);
+
+
+  });
+
+
+})();
+
+
+
+
+
+(function i18n(){
+  /* EN (normalized) -> TA dictionary; "@ " prefix = attribute strings */
+  const TA = {
+    "@ Change language": "மொழி மாற்று",
+    "@ Switch color theme": "நிறத் தீம் மாற்று",
+    "@ Copy email address to clipboard": "மின்னஞ்சல் முகவரியை கிளிப்போர்டுக்கு நகலெடு",
+    "@ Primary": "முதன்மை",
+
+    "Focus": "கவனம்",
+    "Flow": "பாய்வு",
+    "Domains": "துறைகள்",
+    "Toolchain": "கருவிச் சங்கிலி",
+    "Hire Me": "வேலைக்கு எடுங்கள்",
+    "Resume": "திறன்குறிப்பு",
+    "Contact": "தொடர்பு",
+    "Skip to content": "உள்ளடக்கத்திற்குச் செல்",
+    "scroll": "உருட்டு",
+    "Let's talk": "பேசலாம்",
+    "Copy": "நகல்",
+    "Copied!": "நகல் எடுக்கப்பட்டது!",
+
+    "Open to RTL Design & DV roles — 2026": "RTL Design & DV பாத்திரங்களுக்குத் திறந்திருக்கிறது — 2026",
+    "ECE student building toward": "silicon scale அளவில் கட்டமைக்கும் ECE மாணவர் —",
+    "and": "மற்றும்",
+    "at silicon scale.": "",
+    "I build hardware — and the proof that it works. From RTL through signoff: assertions, coverage, timing and equivalence, across ten domains with two done deep — RTL design and verification.": "நான் வன்பொருளைக் கட்டமைக்கிறேன் — அது வேலை செய்வதற்கான ஆதாரத்துடன். RTL-லிருந்து signoff வரை: assertions, கவரேஜ், டைமிங், சமானத்தன்மை — பத்து துறைகளில், இரண்டில் ஆழமாக: RTL design மற்றும் verification.",
+    "See what I bring": "நான் என்ன கொண்டு வருகிறேன் என்பதைப் பாருங்கள்",
+    "Email me": "எனக்கு மின்னஞ்சல்",
+    "Technical domains": "தொழில்நுட்ப துறைகள்",
+    "Flow stages, RTL → silicon": "பாய்வு கட்டங்கள், RTL → silicon",
+    "Tools in the stack": "ஸ்டாக்கில் உள்ள கருவிகள்",
+    "Focus areas: RTL + DV": "கவனப் பகுதிகள்: RTL + DV",
+    "signal flow · rtl → silicon": "சிக்னல் பாய்வு · rtl → silicon",
+    "Open to onsite or hybrid — India / Chennai · though I can work in Bengaluru if needed · available for 2026 internships": "ஆன்சைட் அல்லது ஹைப்ரிட்டிற்குத் திறந்திருக்கிறது — இந்தியா / சென்னை · தேவையெனில் பெங்களூரில்கூட வேலை செய்ய முன்வருகிறேன் · 2026 இன்டர்ன்ஷிப்புகளுக்குக் கிடைக்கும்",
+    "Nothing is claimed until it is measured": "அளக்கப்படுவதற்கு முன் எதுவும் கூறுவதில்லை",
+    "The whole path a signal takes, documented end to end.": "ஒரு சிக்னல் எடுத்துச் செல்லும் முழுப் பாதையும், முதலிலிருந்து கடைசி வரை ஆவணப்படுத்தப்பட்டது.",
+
+    "Why me": "ஏன் நான்",
+    "Two things I can do on day one": "முதல் நாளே என்னால் செய்யக்கூடிய இரண்டு விஷயங்கள்",
+    "Most candidates know one tool. I know the whole path a signal travels — from RTL to GDSII to board to firmware to the cloud — because I have documented every stage of it, including the parts that are only asked in senior interviews.": "பெரும்பாலான வேட்டையாளர்கள் ஒரு கருவியை மட்டுமே அறிவார்கள். ஒரு சிக்னல் பயணிக்கும் முழுப் பாதையையும் நான் அறிவேன் — RTL-லிருந்து GDSII, போர்டு, பிர்ம்வேர் வழியாக கிளவுட் வரை — ஏனெனில் ஒவ்வொரு கட்டத்தையும் நான் ஆவணப்படுத்தியிருக்கிறேன், சீனியர் நேர்காணல்களில் மட்டுமே கேட்கப்படும் பகுதிகள் உட்பட.",
+    "Primary": "முதன்மை",
+    "RTL Design": "RTL வடிவமைப்பு",
+    "Design Verification": "டிசைன் வெரிஃபிகேஷன்",
+    "Synthesis-aware Verilog and SystemVerilog that survives lint, formal and signoff. I write for the netlist, not just the simulator.": "lint, formal, signoff ஆகியவற்றைத் தாண்டும் தொகுப்பு-விழிப்புணர்வுள்ள Verilog மற்றும் SystemVerilog. சிமுலேட்டருக்கு மட்டுமல்ல, நெட்லிஸ்ட்டுக்காக எழுதுகிறேன்.",
+    "Verification as an engineering discipline with coverage evidence — not a testbench that only proves the happy path works once.": "கவரேஜ் ஆதாரத்துடன் கூடிய பொறியியல் ஒழுக்கமாக verification — happy path ஒருமுறை மட்டுமே வேலை செய்வதை நிரூபிக்கும் testbench அல்ல.",
+    "Clean, portable RTL": "தூய்மையான, இடம்பெயர்க்கக்கூடிய RTL",
+    "— FSMs, pipelines, counters, arbiters, dual-port RAM, with no accidental latches and no sim/synth mismatch.": "— FSM-கள், பைப்லைன்கள், கவுண்டர்கள், ஆர்பிட்டர்கள், dual-port RAM — தற்செயலான latchகள் இல்லை, sim/synth முரண்பாடு இல்லை.",
+    "Timing literacy": "டைமிங் அறிவு",
+    "— setup/hold slack equations, recovery/removal, fanout fixes, and why a hold violation is never fixed with a slower clock.": "— setup/hold slack சமன்பாடுகள், recovery/removal, fanout திருத்தங்கள், மெதுவான clock-ஆல் hold மீறல் எப்போதும் சரியாகாது என்பதன் காரணம்.",
+    "Constraints": "கட்டுப்பாடுகள்",
+    "— SDC from scratch:": "— பூஜ்யத்திலிருந்து SDC:",
+    ", generated clocks, false paths,": ", generated clock-கள், false path-கள்,",
+    "Clock gating strategy per target": "இலக்குக்கேற்ற clock gating உத்தி",
+    "— CE-pin": "— CE-பின்",
+    "on FPGA fabric, ICG cells in ASIC, and the STA check that proves it.": "FPGA fabric-ல், ASIC-ல் ICG cells, மற்றும் அதை நிரூபிக்கும் STA சரிபார்ப்பு.",
+    "CDC by construction": "கட்டமைப்பிலேயே CDC",
+    "— 2-FF synchronisers, Gray-coded pointers, toggle pulses, handshake vs. bundled-data choices, MTBF budgeting.": "— 2-FF சிங்கரைசர்கள், Gray குறியீட்டு புள்ளிகள், டாக்கிள் பல்ஸ்கள், handshake vs. bundled-data தேர்வுகள், MTBF பட்ஜெட்.",
+    "UVM from scratch": "பூஜ்யத்திலிருந்து UVM",
+    "— agents, drivers, monitors, sequencers, scoreboards, config objects, phase-based sequencing, factory patterns.": "— ஏஜென்டுகள், டிரைவர்கள், மானிட்டர்கள், சீக்வென்சர்கள், ஸ்கோர்போர்டுகள், கான்ஃபிக் ஆப்ஜெக்டுகள், ஃபேஸ்-அடிப்படை சீக்வென்சிங், ஃபேக்டரி பேட்டர்ன்கள்.",
+    "SVA that catches real bugs": "உண்மையான பிழைகளைப் பிடிக்கும் SVA",
+
+    "RAL + register abstraction": "RAL + register அப்ஸ்டிராக்ஷன்",
+    "— modelling a register block, auto-generating the bus adapter, then checking hardware against the model.": "— register block-ஐ மாதிரியாக்கி, bus adapter-ஐ தானாக உருவாக்கி, பின் hardware-ஐ மாதிரியுடன் ஒப்பிடுவது.",
+    "Coverage closure": "கவரேஜ் மூடல்",
+    "— functional, structural, code and assertion coverage; knowing which bins are unreachable and proving why.": "— செயல்பாட்டு, கட்டமைப்பு, கோட், assertion கவரேஜ்; எந்த bins அணுக முடியாது என்று அறிந்து, அதற்கான காரணத்தை நிரூபிப்பது.",
+    "Formal + scoreboard thinking": "Formal + scoreboard சிந்தனை",
+    "— proof on a FIFO and an arbiter, plus TLM reference models and end-to-end checking.": "— FIFO மற்றும் arbiter-க்கான நிரூபணம், TLM reference மாதிரிகள் மற்றும் end-to-end சரிபார்ப்பு.",
+
+    "Differentiator · 01": "வேறுபாடு · 01",
+    "02 · Knowledge": "02 · அறிவு",
+    "03 · Delivery": "03 · வழங்கல்",
+    "04 · Docs": "04 · ஆவணங்கள்",
+    "I debug, I don't guess": "டீபக் செய்வேன், யூகிப்பதில்லை",
+    "Every design I write is built to produce a measurement: a simulation log, a coverage report, an STA path, a spectrum, an equivalence proof. I would rather hand you one result that explains the bug than ten bugs I never found. In 2026, \"it ran\" isn't evidence — reproducible, re-checkable evidence is.": "நான் எழுதும் ஒவ்வொரு டிசைனும் ஒரு அளவீட்டை உருவாக்கவே கட்டமைக்கப்படுகிறது: சிமுலேஷன் லாக், கவரேஜ் அறிக்கை, STA பாதை, ஸ்பெக்ட்ரம், சமான நிரூபணம். பத்து பிழைகளைக் கண்டுபிடிக்காததைவிட, பிழையை விளக்கும் ஒரு முடிவைத் தருவதே எனக்குப் பிடிக்கும். 2026-ல் \"அது ஓடியது\" ஆதாரம் அல்ல — மீண்டும் உருவாக்கக்கூடிய, மீண்டும் சரிபார்க்கக்கூடிய ஆதாரமே ஆதாரம்.",
+    "evidence over adjectives": "விவரணைகளை விட ஆதாரம்",
+    "I already know your interview": "உங்கள் நேர்காணலை நான் ஏற்கனவே அறிவேன்",
+    "I prepare with intent: every hard question I work is tagged with the companies known to ask it — Intel, AMD/Xilinx, NVIDIA, Qualcomm, ARM, TI, Google, Broadcom. When I prepare, I prepare for your loop, not a generic one.": "நோக்கத்�ுடன் தயாராகிறேன்: நான் படிக்கும் ஒவ்வொரு கடினமான கேள்வியும், அதைக் கேட்கும் நிறுவனங்களால் குறியிடப்பட்டிருக்கிறது — Intel, AMD/Xilinx, NVIDIA, Qualcomm, ARM, TI, Google, Broadcom. நான் தயாராகும்போது, பொதுவானதல்ல, உங்கள் loop-க்காகத் தயாராகிறேன்.",
+    "company-tagged prep": "நிறுவனங்கள் வாரியான தயாரிப்பு",
+    "I finish things": "நான் விஷயங்களை முடிப்பேன்",
+    "I work in dependency order — each stage unlocks the next, nothing skipped. And I will show you exactly where a project stands rather than imply it is finished. Progress you can verify beats progress you have to trust.": "dependency வரிசையில் வேலை செய்கிறேன் — ஒவ்வொரு கட்டமும் அடுத்ததைத் திறக்கிறது, எதுவும் தவறவில்லை. ஒரு திட்டம் எங்கே நிற்கிறது என்பதை, முடிந்தது போல் காட்டாமல், சரியாகக் காட்டுவேன். நம்ப வேண்டிய முன்னேற்றத்தைவிட, சரிபார்க்கக்கூடிய முன்னேற்றமே சிறந்தது.",
+    "honest about status": "நிலைமையில் நேர்மை",
+    "I write it down": "நான் எழுதி வைப்பேன்",
+    "Design notes, test plans and result reports live next to the code — version-controlled and checked after every edit. Documentation is part of the deliverable, not an afterthought.": "டிசைன் குறிப்புகள், டெஸ்ட் திட்டங்கள், முடிவு அறிக்கைகள் கோடுக்கு அடுத்தே வாழ்கின்றன — version-controlled, ஒவ்வொரு திருத்தத்திற்குப் பினும் சரிபார்க்கப்படுகின்றன. ஆவணமாக்கல் வழங்கலின் ஒரு பகுதி, பின்னர் யோசனை அல்ல.",
+    "docs live with the code": "ஆவணங்கள் கோடுடன்",
+
+    "Coverage": "கவரேஜ்",
+    "Ten domains, not one": "ஒன்றல்ல, பத்து துறைகள்",
+    "A hardware role touches more than the job description. This is the full map of what I work across — the breadth I keep ready behind the two things I do best.": "வன்பொருள் பாத்திரம் வேலை விவரணையைத் தாண்டி நிறைய தொடுகிறது. நான் பணிப்படுத்தும் முழு வரைபடம் இது — நான் சிறப்பாகச் செய்யும் இரண்டு விஷயங்களுக்குப் பின்னால் நான் தயாராக வைத்திருக்கும் பரந்த அகலம்.",
+    "Digital Logic + RTL Verilog": "டிஜிட்டல் லாஜிக் + RTL Verilog",
+    "SystemVerilog + UVM Verification": "SystemVerilog + UVM வெரிஃபிகேஷன்",
+    "VLSI Backend, STA, DFT, Low Power": "VLSI பேக்எண்ட், STA, DFT, லோ பவர்",
+    "Analog, Mixed-Signal, IC Layout": "அனாலாக், மிக்ஸ்ட்-சிக்னல், IC லேஅவுட்",
+    "Embedded C, ARM, Bare-Metal Drivers": "எம்பெட்டட C, ARM, பேர்-மெட்டல் டிரைவர்கள்",
+    "C++, RTOS, Embedded Linux + Yocto": "C++, RTOS, எம்பெட்டட Linux + Yocto",
+    "DSP, Communications, SDR": "DSP, கம்யூனிகேஷன்ஸ், SDR",
+    "RF, Antenna, Ansys HFSS": "RF, ஆண்டெனா, Ansys HFSS",
+    "Protocols + Clock Domain Crossing": "ப்ரோட்டோகால்கள் + Clock Domain Crossing",
+    "RTL fundamentals": "RTL அடிப்படைகள்",
+    "UVM · SVA · coverage": "UVM · SVA · கவரேஜ்",
+    "STA · DFT · low power": "STA · DFT · லோ பவர்",
+    "Analog · custom layout": "அனாலாக் · கஸ்டம் லேஅவுட்",
+    "Bare-metal · drivers": "பேர்-மெட்டல் · டிரைவர்கள்",
+    "RF · antenna · HFSS": "RF · ஆண்டெனா · HFSS",
+    "Protocols · CDC": "ப்ரோட்டோகால்கள் · CDC",
+    "Synthesis-aware Verilog and SystemVerilog: FSMs, pipelines, counters and datapaths written to avoid latches and simulation/synthesis mismatches.": "Latch-கள் மற்றும் simulation/synthesis முரண்பாடுகளைத் தவிர்க்கும் வகையில் எழுதப்பட்ட FSM, pipeline, counter, datapath உட்பட synthesis-aware Verilog மற்றும் SystemVerilog.",
+    "UVM agents and scoreboards, useful SVA properties, register models and coverage closure that proves more than the happy path.": "Happy path-ஐத் தாண்டியும் நிரூபிக்கும் UVM agents, scoreboards, பயனுள்ள SVA properties, register models மற்றும் coverage closure.",
+    "Timing constraints, synthesis, floorplanning, CTS, routing and signoff checks across STA, DFT, equivalence and physical verification.": "STA, DFT, equivalence மற்றும் physical verification முழுவதும் timing constraints, synthesis, floorplanning, CTS, routing மற்றும் signoff checks.",
+    "Op-amp and mixed-signal fundamentals, ADC/DAC and PLL concepts, custom layout and simulation-driven checks.": "Op-amp மற்றும் mixed-signal அடிப்படைகள், ADC/DAC மற்றும் PLL கருத்துகள், custom layout மற்றும் simulation சார்ந்த சரிபார்ப்புகள்.",
+    "PCB schematic and layout with SI/PI, EMI/EMC and DFM considered from the first placement decisions.": "முதல் placement முடிவிலிருந்தே SI/PI, EMI/EMC மற்றும் DFM கருத்தில் கொள்ளப்படும் PCB schematic மற்றும் layout.",
+    "C/C++ on ARM, peripheral drivers, board bring-up and a progression from bare-metal code to RTOS tasks.": "ARM-இல் C/C++, peripheral drivers, board bring-up, bare-metal code-இலிருந்து RTOS tasks வரை.",
+    "Modern C++, RTOS synchronization and embedded Linux drivers, with build and test workflows kept reproducible.": "நவீன C++, RTOS synchronization மற்றும் embedded Linux drivers; மீண்டும் உருவாக்கக்கூடிய build மற்றும் test workflows உடன்.",
+    "Sampling, modulation and digital filters, with practical SDR experiments using GNU Radio and RTL-SDR.": "Sampling, modulation மற்றும் digital filters; GNU Radio மற்றும் RTL-SDR மூலம் நடைமுறை SDR சோதனைகள்.",
+    "Transmission lines, S-parameters, antenna fundamentals and matching networks, explored with RF simulation tools.": "RF simulation கருவிகள் மூலம் ஆராயப்படும் transmission lines, S-parameters, antenna அடிப்படைகள் மற்றும் matching networks.",
+    "Reliable interfaces across clock domains: synchronizers, handshakes, FIFO pointers and protocol-level verification.": "Clock domains இடையே நம்பகமான interfaces: synchronizers, handshakes, FIFO pointers மற்றும் protocol-level verification.",
+    "SPEC · ARCHITECTURE": "ஸ்பெக் · ஆர்க்கிடெக்சர்",
+    "RTL · UVM · SVA": "RTL · UVM · SVA",
+    "SYNTHESIS · DFT": "சிந்தசிஸ் · DFT",
+    "FLOORPLAN · CTS · P&R": "ஃப்ளோர்பிளான் · CTS · P&R",
+    "SIGNOFF · STA · LEC": "சைன்ஆஃப் · STA · LEC",
+    "BOARD · FIRMWARE · LINUX": "போர்டு · ஃபர்ம்வேர் · Linux",
+    "SIGNAL PATH": "சிக்னல் பாதை",
+    "DOMAIN MAP": "துறை வரைபடம்",
+    "FROM SPECIFICATION TO SILICON": "விவரக்குறிப்பிலிருந்து சிலிக்கான் வரை",
+    "TEN DISCIPLINES · ONE SIGNAL PATH": "பத்து துறைகள் · ஒரு சிக்னல் பாதை",
+    "FSMs, pipelines, counters, arbiters, dual-port RAM, with no accidental latches and no sim/synth mismatch.": "FSM-கள், pipelines, counters, arbiters, dual-port RAM — தற்செயலான latch-களும் sim/synth முரண்பாடும் இல்லாமல்.",
+    "Setup/hold slack equations, recovery/removal, fanout fixes, and why a hold violation is never fixed with a slower clock.": "Setup/hold slack சமன்பாடுகள், recovery/removal, fanout திருத்தங்கள்; மெதுவான clock-ஆல் hold violation-ஐ சரிசெய்ய முடியாததன் காரணம்.",
+    "SDC from scratch: create_clock, set_input_delay, generated clocks, false paths, set_clock_gating_check.": "பூஜ்யத்திலிருந்து SDC: create_clock, set_input_delay, generated clocks, false paths, set_clock_gating_check.",
+    "CE-pin FDCE on FPGA fabric, ICG cells in ASIC, and the STA check that proves it.": "FPGA fabric-இல் CE-pin FDCE, ASIC-இல் ICG cells, அதை நிரூபிக்கும் STA check.",
+    "2-FF synchronisers, Gray-coded pointers, toggle pulses, handshake vs. bundled-data choices, MTBF budgeting.": "2-FF synchronisers, Gray-coded pointers, toggle pulses, handshake அல்லது bundled-data தேர்வுகள், MTBF budgeting.",
+    "Agents, drivers, monitors, sequencers, scoreboards, config objects, phase-based sequencing, factory patterns.": "Agents, drivers, monitors, sequencers, scoreboards, config objects ஆகியவற்றை phase-based sequencing மற்றும் factory patterns உடன் அமைப்பது.",
+    "Example: req |-> ##[1:3] ack — a timed, overlapping implication property, paired with assertions in regression, coverage and failure logs.": "எடுத்துக்காட்டு: req |-> ##[1:3] ack — இது காலச்சட்டம் கொண்ட overlapping implication property; regression assertions, coverage மற்றும் failure logs-உடன் இணைக்கப்படுகிறது.",
+    "Modelling a register block, auto-generating the bus adapter, then checking hardware against the model.": "Register block-ஐ மாதிரியாக்கி, bus adapter-ஐத் தானாக உருவாக்கி, hardware-ஐ model-உடன் சரிபார்ப்பது.",
+    "Functional, structural, code and assertion coverage; knowing which bins are unreachable and proving why.": "Functional, structural, code மற்றும் assertion coverage; எவை அடைய முடியாத bins என்று அறிந்து காரணத்தை நிரூபிப்பது.",
+    "Proof on a FIFO and an arbiter, plus TLM reference models and end-to-end checking.": "FIFO மற்றும் arbiter-க்கான proof, TLM reference models மற்றும் end-to-end checking.",
+
+    "End to end": "முதலிலிருந்து கடைசி வரை",
+    "The path a signal actually takes": "ஒரு சிக்னல் உண்மையில் எடுத்துச் செல்லும் பாதை",
+    "I can hold the whole flow in my head, so when a problem shows up at a handoff I can reason backwards to the stage that caused it instead of guessing at the symptom.": "முழுப் பாய்வையும் தலையில் வைத்திருக்கிறேன், எனவே ஒரு கைமாற்றத்தில் பிரச்சனை தோன்றினால், அறிகுறியை யூகிப்பதற்குப் பதிலாக, அதை உருவாக்கிய கட்டத்திற்குப் பின்னால் காரணம் கூற முடியும்.",
+    "Spec to architecture": "ஸ்பெக்-லிருந்து ஆர்க்கிடெக்சர்",
+    "Datapath width, pipeline depth, throughput targets, and which decisions are cheap now versus expensive later.": "Datapath அகலம், பைப்லைன் ஆழம், throughput இலக்குகள், எந்த முடிவுகள் இப்போது மலிவு, பின்னர் விலை உயர்ந்தவை என்பது.",
+    "RTL + functional verification": "RTL + செயல்பாட்டு வெரிஃபிகேஷன்",
+    "Verilog/SV written for synthesis, then proven in simulation with self-checking testbenches, SVA, UVM and coverage closure — before a single netlist exists.": "தொகுப்புக்காக எழுதப்பட்ட Verilog/SV, பின் self-checking testbench, SVA, UVM, கவரேஜ் மூடலுடன் சிமுலேஷனில் நிரூபிக்கப்படுகிறது — ஒரே ஒரு நெட்லிஸ்ட் கூட உருவாகுவதற்கு முன்.",
+    "Synthesis + DFT insertion": "தொகுப்பு + DFT சேர்ப்பு",
+    "Constraints and environment set properly, compile strategy chosen, then scan chains, ATPG patterns and fault coverage measured.": "கட்டுப்பாடுகள் மற்றும் சுற்றுச்சூழல் சரியாக அமைக்கப்பட்டு, compile உத்தி தேர்ந்தெடுக்கப்பட்டு, பின் scan chain, ATPG pattern, fault கவரேஜ் அளக்கப்படுகின்றன.",
+    "Floorplan, CTS, P&R": "ஃப்ளோர்பிளான், CTS, P&R",
+    "Power plan and well taps, placement, clock tree synthesis with useful skew, detailed routing, then SPEF extraction.": "Power plan மற்றும் well taps, placement, useful skew-டன் clock tree synthesis, detailed routing, பின் SPEF extraction.",
+    "Signoff STA + LEC": "சைன்ஆஃப் STA + LEC",
+    "Multi-corner setup and hold analysis, OCV/AOCV/POCV derates, IR drop and EM, equivalence checking, DRC and LVS — to GDSII.": "Multi-corner setup/hold பகுப்பாய்வு, OCV/AOCV/POCV derates, IR drop மற்றும் EM, சமான சரிபார்ப்பு, DRC மற்றும் LVS — GDSII வரை.",
+    "Board + firmware + cloud": "போர்டு + பிர்ம்வேர் + கிளவுட்",
+    "Schematic, stackup, SI/PI and DFM, bring-up, bare-metal and RTOS firmware, CI, and the Yocto image that ships it.": "Schematic, stackup, SI/PI மற்றும் DFM, bring-up, bare-metal மற்றும் RTOS firmware, CI, மற்றும் அதை அனுப்பும் Yocto image.",
+    "Toolchain": "கருவிச் சங்கிலி",
+    "Tools I reach for": "நான் பயன்படுத்தும் கருவிகள்",
+    "Listed by the stage they belong to, because knowing which tool owns which decision is half the job.": "அவை சொந்தமான கட்டத்தின் படி பட்டியலிடப்பட்டுள்ளன — எந்தக் கருவி எந்த முடிவை எடுக்கிறது என்பதை அறிவதே வேலையின் பாதி.",
+    "HDL & Simulation": "HDL & சிமுலேஷன்",
+    "Verification": "வெரிஃபிகேஷன்",
+    "ASIC Front & Back End": "ASIC முன் & பின் எண்ட்",
+    "Analog & PCB": "அனாலாக் & PCB",
+    "Software & Systems": "ாஃப்ட்வேர் & சிஸ்டம்கள்",
+    "Coverage closure reports": "கவரேஜ் மூடல் அறிக்கைகள்",
+    "Timing & utilisation reports": "டைமிங் & பயன்பாட்டு அறிக்கைகள்",
+    "On-board debug (ILA/VIO)": "போர்டு-டிபக் (ILA/VIO)",
+    "Python (stimulus, parsers)": "Python (ஸ்டிமுலஸ், பார்சர்கள்)",
+    "C, C++17, Rust basics": "C, C++17, Rust அடிப்படைகள்",
+    "Yocto + Linux drivers": "Yocto + Linux டிரைவர்கள்",
+
+    "Looking for an RTL design or DV intern?": "RTL design அல்லது DV intern தேடுகிறீர்களா?",
+    "I am looking for a team where I can be useful early and keep climbing. If you have an opening for an RTL design, design verification, or SoC integration role, I would like to hear about it — and I am happy to walk you through my designs, testbenches and results first.": "ஆரம்பத்திலேயே பயனுள்ளவனாக இருந்து தொடர்ந்து ஏறக்கூடிய ஒரு குழுவைத் தேடுகிறேன். RTL design, design verification அல்லது SoC integration பாத்திரத்திற்கு ஒரு வெற்றிடம் இருந்தால், அதைப் பற்றிக் கேட்க விரும்புகிறேன் — என் டிசைன்கள், testbench-கள், முடிவுகள் வழியாக முதலில் உங்களை அழைத்துச் செல்வதில் மகிழ்ச்சி.",
+    "Send me an email": "எனக்கு ஒரு மின்னஞ்சல் அனுப்புங்கள்",
+    "RTL to silicon · 10 domains · evidence first": "RTL to silicon · 10 துறைகள் · முதலில் ஆதாரம்"
+  };
+
+  const ATTRS = ["aria-label", "title", "placeholder", "alt"];
+  const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT"]);
+  const norm = v => v.replace(/\s+/g, " ").trim();
+  let lang = "en";
+  try { if (localStorage.getItem("hr-lang") === "ta") lang = "ta"; } catch {}
+
+  function accept(n){
+    const p = n.parentNode;
+    if (!p || SKIP_TAGS.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+    if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    if (p.closest && p.closest("[data-no-i18n]")) return NodeFilter.FILTER_REJECT;
+    /* already-captured nodes are always walkable (pure-Tamil text must restore to EN);
+       fresh nodes need Latin letters to be considered translatable */
+    return (n._en !== undefined || /[A-Za-z]{2,}/.test(n.nodeValue))
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  }
+
+  /* pristine capture: snapshot every original EN string BEFORE any translation,
+     so a page that loads with hr-lang=ta still remembers its English source */
+  function capture(){
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: accept });
+    let n;
+    while ((n = walk.nextNode())){
+      if (n._en === undefined) n._en = n.nodeValue;
+    }
+    for (const el of document.querySelectorAll("*")){
+      for (const a of ATTRS){
+        if (!el.hasAttribute(a)) continue;
+        if (!el._enA) el._enA = {};
+        if (el._enA[a] === undefined) el._enA[a] = el.getAttribute(a);
+      }
+    }
+  }
+
+  function apply(){
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: accept });
+    const nodes = []; let n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    for (const node of nodes){
+      if (node._en === undefined) node._en = node.nodeValue;
+      if (lang === "ta"){
+        const k = norm(node.nodeValue);
+        const ek = norm(node._en);
+        const hit = TA[k] !== undefined ? TA[k] : (TA[ek] !== undefined ? TA[ek] : null);
+        if (hit !== null){
+          const lead = node._en.match(/^\s*/)[0];
+          const trail = node._en.match(/\s*$/)[0];
+          node.nodeValue = lead + hit + trail;
+        } else {
+          node.nodeValue = node._en;
+        }
+      } else {
+        node.nodeValue = node._en;
+      }
+    }
+    for (const el of document.querySelectorAll("*")){
+      for (const a of ATTRS){
+        if (!el.hasAttribute(a)) continue;
+        if (!el._enA) el._enA = {};
+        if (el._enA[a] === undefined) el._enA[a] = el.getAttribute(a);
+        const orig = el._enA[a];
+        if (lang === "ta"){
+          const hit = TA["@ " + norm(orig)];
+          el.setAttribute(a, hit !== undefined ? hit : orig);
+        } else {
+          el.setAttribute(a, orig);
+        }
+      }
+    }
+    document.documentElement.lang = lang;
+    const cur = document.querySelector(".lang-cur");
+    if (cur) cur.textContent = lang === "ta" ? "தமிழ்" : "English";
+    document.querySelectorAll(".lang-menu [data-lang]").forEach(li => {
+      li.setAttribute("aria-selected", String(li.dataset.lang === lang));
+    });
+    try { localStorage.setItem("hr-lang", lang); } catch {}
+    /* text metrics change in EN/தமிழ்: re-measure rail reserve so the page below can't shift */
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  const wrap = document.getElementById("lang");
+  const btn = document.getElementById("langBtn");
+  if (wrap && btn){
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = wrap.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", () => {
+      wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape"){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    });
+    wrap.querySelectorAll("[data-lang]").forEach(li => {
+      li.addEventListener("click", () => {
+        lang = li.dataset.lang === "ta" ? "ta" : "en";
+        apply();
+        wrap.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+  capture();
+  apply();
+})();
+
+/* Hire Me glow: start a one-shot sweep on hover, let it finish even after leave */
+(function glowSweep(){
+  const b = document.querySelector(".nav-links a.btn");
+  if (!b) return;
+  b.addEventListener("pointerenter", () => {
+    b.classList.remove("sweeping");
+    void b.offsetWidth;            /* restart the animation */
+    b.classList.add("sweeping");
+  });
+  b.addEventListener("animationend", e => {
+    if (e.animationName === "glowSpin") b.classList.remove("sweeping");
+  });
+  b.addEventListener("pointerleave", () => {
+    /* keep .sweeping until animationend so the sweep plays out, then fade to idle */
+  });
+})();
+
+/* footer share: copy link with feedback */
+(function copyLink(){
+  const b = document.getElementById("copyLink");
+  if (!b) return;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); } catch {}
+    b.classList.add("copied");
+    const svg = b.innerHTML;
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>';
+    setTimeout(() => { b.innerHTML = svg; b.classList.remove("copied"); }, 1600);
+  });
+})();
+
+
+
+
+(function fabAuto(){
+  const fab = document.querySelector(".fab");
+  const nextSection = document.getElementById("focus");
+  if (!fab || !nextSection) return;
+  /* clear CTA before it can overlap the next section's heading */
+  function check(){
+    fab.classList.toggle("is-gone", nextSection.getBoundingClientRect().top < innerHeight * 0.9);
+  }
+  addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", check, { passive: true });
+  check();
+})();
+
+/* floating section navigator (replaces scrollbar) */
+(function scrBar(){
+  const scr = document.getElementById("scr");
+  if (!scr) return;
+  const SECTIONS = [
+    { id: "top", n: "00", en: "Intro",    ta: "தொடக்கம்" },
+    { id: "focus", n: "01", en: "Focus",  ta: "கவனம்" },
+    { id: "domains", n: "02", en: "Domains", ta: "துறைகள்" },
+    { id: "flow", n: "03", en: "Flow",    ta: "பாய்வு" },
+    { id: "toolchain", n: "04", en: "Toolchain", ta: "கருவிச் சங்கிலி" },
+    { id: "contact", n: "05", en: "Contact", ta: "தொடர்பு" }
+  ];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function render(){
+    const ta = document.documentElement.lang === "ta";
+    scr.innerHTML = SECTIONS.map(s => `
+      <button type="button" class="scr-item" data-target="${s.id}" aria-label="${ta ? s.ta : s.en}">
+        <span class="scr-num">${s.n}</span>
+        <span class="scr-label">${ta ? s.ta : s.en}</span>
+        <span class="scr-tick"></span>
+      </button>`).join("");
+    scr.classList.add("on");
+  }
+
+  function setActive(){
+    const items = scr.querySelectorAll(".scr-item");
+    const y = scrollY + innerHeight * 0.28;
+    let activeId = SECTIONS[0].id;
+    for (const s of SECTIONS){
+      const el = document.getElementById(s.id);
+      if (el && el.offsetTop <= y) activeId = s.id;
+    }
+    /* last item wins at page bottom */
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4){
+      activeId = SECTIONS[SECTIONS.length - 1].id;
+    }
+    items.forEach(it => it.classList.toggle("active", it.dataset.target === activeId));
+  }
+
+  scr.addEventListener("click", e => {
+    const b = e.target.closest(".scr-item");
+    if (!b) return;
+    const el = document.getElementById(b.dataset.target);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+
+  addEventListener("scroll", setActive, { passive: true });
+  addEventListener("resize", setActive, { passive: true });
+  /* re-render labels when language toggles */
+  new MutationObserver(() => { render(); setActive(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  render();
+  setActive();
+})();
+
+
+
+
+(function reveal(){
+
+
+  const els = document.querySelectorAll(".rv");
+
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  if (!("IntersectionObserver" in window) || reduceMotion) {
+
+
+    els.forEach(el => el.classList.add("in"));
+
+
+  } else {
+
+
+    // stagger siblings for a layered, scroll-driven reveal
+
+
+    document.querySelectorAll(".cards.bento, .dom, .tools, .tiers, .split, .qgrid").forEach(group => {
+
+
+      [...group.children].forEach((child, i) => { if (child.style) child.style.transitionDelay = (i * 70) + "ms"; });
+
+
+    });
+
+
+    // repeatable show / hide like a scroll-driven section reveal
+
+
+    const io = new IntersectionObserver((entries) => {
+
+
+      entries.forEach(e => { e.target.classList.toggle("in", e.isIntersecting); });
+
+
+    }, { rootMargin: "0px 0px -6% 0px", threshold: .12 });
+
+
+    els.forEach(el => io.observe(el));
+
+
+  }
+
+
+
+
+
+  // scroll progress bar
+
+
+  const progress = document.getElementById("progress");
+
+
+  if (progress && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+
+    let ticking = false;
+
+
+    const setP = () => {
+
+
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+
+
+      const p = max > 0 ? window.scrollY / max : 0;
+
+
+      progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, p)) + ")";
+
+
+      ticking = false;
+
+
+    };
+
+
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(setP); } }, { passive: true });
+
+
+    setP();
+
+
+  }
+
+
+
+
+
+  const counters = document.querySelectorAll("[data-count]");
+
+
+  if (!counters.length) return;
+
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  if (!("IntersectionObserver" in window)) {
+
+
+    counters.forEach(el => { el.textContent = el.dataset.literal ? el.dataset.count : el.dataset.count; });
+
+
+    return;
+
+
+  }
+
+
+  const cio = new IntersectionObserver((entries) => {
+
+
+    entries.forEach(e => {
+
+
+      if (!e.isIntersecting) return;
+
+
+      const el = e.target;
+
+
+      cio.unobserve(el);
+
+
+      if (el.dataset.literal) { el.textContent = el.dataset.count; return; }
+
+
+      const target = +el.dataset.count;
+
+
+      if (reduce) { el.textContent = target.toLocaleString(); return; }
+
+
+      const dur = 1250, t0 = performance.now();
+
+
+      const tick = now => {
+
+
+        const p = Math.min(1, (now - t0) / dur);
+
+
+        const eased = 1 - Math.pow(1 - p, 3);
+
+
+        el.textContent = Math.round(target * eased).toLocaleString();
+
+
+        if (p < 1) requestAnimationFrame(tick);
+
+
+      };
+
+
+      requestAnimationFrame(tick);
+
+
+    });
+
+
+  }, { threshold: .6 });
+
+
+  counters.forEach(el => cio.observe(el));
+
+
+})();
+
+
+
+
+
+(function copyMail(){
+
+
+  const btn = document.getElementById("copymail");
+
+
+  if (!btn) return;
+
+
+  btn.addEventListener("click", async () => {
+
+
+    const mail = btn.dataset.mail || CONFIG.email;
+
+
+    try {
+
+
+      await navigator.clipboard.writeText(mail);
+
+
+      btn.textContent = "Copied";
+
+
+    } catch {
+
+
+      btn.textContent = mail;
+
+
+    }
+
+
+    setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+
+
+  });
+
+
+})();
+
+
+
+
+
+(function smoothScroll(){
+
+
+  const NAV_OFFSET = 64;
+
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  const links = document.querySelectorAll('a[href^="#"], a[data-smooth]');
+
+
+  links.forEach(a => {
+
+
+    const href = a.getAttribute("href") || "";
+
+
+    if (href === "#") return;
+
+
+    if (href.indexOf("#") !== 0 && a.hasAttribute("data-smooth")) return;
+
+
+    a.addEventListener("click", e => {
+
+
+      const id = href.slice(href.indexOf("#"));
+
+
+      if (!id || id === "#") return;
+
+
+      const el = document.querySelector(id);
+
+
+      if (!el) return;
+
+
+      e.preventDefault();
+
+
+      const y = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET + 1;
+
+
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+
+
+      history.replaceState(null, "", id);
+
+
+    });
+
+
+  });
+
+
+})();
+
+
+
+
+
+(function parallaxHero(){
+
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+
+  const bg = document.querySelector(".hero-bg");
+
+
+  if (!bg) return;
+
+
+  let ticking = false;
+
+
+  const update = () => {
+
+
+    const y = window.scrollY || 0;
+
+
+    bg.style.transform = "translate3d(0," + (y * 0.18).toFixed(1) + "px,0)";
+
+
+    bg.style.setProperty("--py", (y * 0.18).toFixed(1));
+
+
+    ticking = false;
+
+
+  };
+
+
+  window.addEventListener("scroll", () => {
+
+
+    if (ticking) return;
+
+
+    ticking = true;
+
+
+    requestAnimationFrame(update);
+
+
+  }, { passive: true });
+
+
+})();
+
+
+
+
+
+</script>
+
+
+</body>
+
+
+</html>
